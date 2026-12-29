@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel Grupo Brasil Holistico</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  calmo e acolhedor, mas de trabalho: um manual interno que a equipe usa todo dia
+   IDEA   a "roda do mês": o ciclo de vencimentos desenhado como uma lua que gira, ao lado do que vem a seguir
+   PICTURE anel de 30 dias com os marcos financeiros e o dia de hoje
+   COLOUR branco, gelo, bege claro e lilás da marca; lilás profundo para leitura
+   TYPE   Marcellus nos títulos + Nunito Sans no texto
+   LAYOUT barra de abas no topo; Início com a roda à esquerda e vencimentos/avisos à direita; empilha abaixo de 600px */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#1b1622);
+--ice:light-dark(#f4f5f7,#241e2d);
+--beige:light-dark(#ede3d6,#3a3128);
+--lil:light-dark(#b9a3d6,#a58cc8);
+--lil2:light-dark(#efe8f7,#2e2540);
+--deep:light-dark(#5e4a7e,#d6c6ef);
+--ink:light-dark(#2b2433,#efe9f6);
+--mut:light-dark(#6b6275,#b7adc4);
+--line:light-dark(#e2dcea,#3a3147);
+--warn:light-dark(#8a5a1c,#e8c08a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.1;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,48px)}
+h2{font-size:clamp(24px,3vw,32px);margin-bottom:12px}
+h3{font-size:20px;margin:0 0 8px}
+p{margin:0 0 12px;max-width:70ch}
+a{color:var(--deep)}
+.top{background:var(--lil2);padding:20px max(5vw,16px) 0}
+.brand{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;max-width:1240px;margin:auto}
+.brand small{color:var(--mut);font-size:14px}
+nav{position:sticky;top:0;z-index:5;background:var(--lil2);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
+.tabs{display:flex;gap:4px;overflow-x:auto;max-width:1240px;margin:auto;scrollbar-width:thin}
+.tabs a{flex:none;padding:14px 12px;text-decoration:none;color:var(--mut);font-weight:600;font-size:15px;border-bottom:3px solid transparent}
+.tabs a[aria-current]{color:var(--deep);border-color:var(--lil)}
+.tabs a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
+main{max-width:1240px;margin:auto;padding:28px max(5vw,16px) 64px}
+section.view{display:none}section.view.on{display:block}
+.lead{font-size:17px;color:var(--mut);margin-bottom:24px}
+.grid{display:grid;gap:20px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.card{background:var(--ice);border:1px solid var(--line);border-radius:14px;padding:20px}
+.card.b{background:var(--beige);border-color:transparent}
+.block{margin-top:36px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:stretch}
+@media(max-width:820px){.hero{grid-template-columns:1fr}}
+.ringbox{background:var(--ice);border-radius:18px;padding:16px;display:flex;flex-direction:column}
+.fig{position:relative;min-height:340px;flex:1}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--ice);stroke-width:4px;font-family:"Nunito Sans",sans-serif}
+.due{list-style:none;margin:0;padding:0}
+.due li{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.due b{font-family:Marcellus,serif;font-size:22px;font-weight:400;color:var(--deep);white-space:nowrap;grid-row:span 2}
+.due span{font-weight:700}.due em{font-style:normal;color:var(--mut);font-size:14px}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--lil2);color:var(--deep);white-space:nowrap}
+.tag.w{background:var(--beige);color:var(--warn)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;color:var(--mut);font-size:14px}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+ol.steps{padding-left:22px;margin:0}ol.steps li{margin-bottom:8px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 4px}
+.flow span{background:var(--lil2);color:var(--deep);border-radius:10px;padding:8px 12px;font-weight:600;font-size:14px}
+.flow i{color:var(--lil);font-style:normal}
+.note{font-size:14px;color:var(--mut)}
+.notabox{margin-top:36px;border:1px dashed var(--lil);border-radius:14px;padding:16px 18px;background:var(--lil2)}.notabox h3{margin:0 0 4px}.notabox form{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.notabox textarea{flex:1 1 100%;min-height:64px;font:inherit;padding:10px;border-radius:10px;border:1px solid var(--lil);background:var(--card,#fff);color:inherit}.notabox input{flex:1 1 180px}.notabox .meta b{font-weight:700}
+.fichas{display:grid;gap:10px}.fichas details{padding:0}.fichas summary{cursor:pointer;padding:14px 18px;font-weight:700;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}.fichas summary .pr2{font-weight:600;color:var(--deep)}.fichas .fb{padding:0 18px 16px}.fichas .fb h4{margin:14px 0 4px;font-size:15px}.fichas .fb p,.fichas .fb ul{margin:0}.fichas .fb ul{padding-left:20px}
+.pjcard{display:flex;flex-direction:column;gap:6px;text-align:left;color:inherit;font:inherit;cursor:pointer}.pjcard h3{margin:0;font-size:17px}
+.pjbar{height:6px;border-radius:99px;background:var(--lil2);overflow:hidden}.pjbar i{display:block;height:100%;background:var(--deep);border-radius:99px}
+.pjgrupo{margin-top:28px}.pjgrupo>h2{margin-bottom:10px}
+.pj{margin-bottom:12px;padding:0;scroll-margin-top:90px}.pj>summary{cursor:pointer;padding:14px 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;font-weight:700}
+.pj .pjb{padding:0 18px 18px}.pjmeta{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));margin-bottom:14px}
+.pjmeta label,.pjstep label{display:block;font-size:13px;font-weight:700;color:var(--mut);margin-bottom:4px}
+.pjstep{display:grid;grid-template-columns:34px 1fr;gap:10px;margin-top:12px}.pjstep .num{width:30px;height:30px;border-radius:50%;background:var(--lil2);color:var(--deep);font-weight:700;display:grid;place-items:center;font-size:14px}.pjstep.ok .num{background:var(--deep);color:var(--bg)}
+.pjstep textarea{min-height:70px;resize:vertical}.pjsv{font-size:13px;color:var(--mut);min-height:18px}
+.pjnovo{display:flex;flex-wrap:wrap;gap:8px}.pjnovo input{flex:2 1 240px}.pjnovo select{flex:1 1 160px;width:auto}
+.eflab{display:block;font-size:13px;font-weight:700;color:var(--mut);margin:12px 0 4px}#estrategia textarea{min-height:64px;resize:vertical}#estrategia textarea[rows='1']{min-height:44px}
+.onbsec{scroll-margin-top:80px;padding-top:28px;margin-top:28px;border-top:1px solid var(--lil2)}.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}.porta{cursor:pointer;text-align:left;font:inherit;color:inherit}.porta:hover{border-color:var(--lil)}
+.pstep{border-left:3px solid var(--lil);padding:2px 0 2px 14px;margin:0 0 14px}.pstep b{color:var(--deep)}.pstep p{margin:4px 0 0}
+.alert{border-left:4px solid var(--lil);background:var(--lil2);padding:14px 16px;border-radius:0 12px 12px 0;margin:16px 0}
+form.add{display:grid;gap:10px;grid-template-columns:minmax(0,1fr) auto;margin:12px 0}
+form.add.wide{grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto}
+@media(max-width:600px){form.add,form.add.wide{grid-template-columns:1fr}}
+input,select,textarea{font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;width:100%}
+button{font:inherit;font-weight:700;min-height:44px;padding:8px 18px;border-radius:10px;border:0;background:var(--deep);color:var(--bg);cursor:pointer}
+button.ghost{background:transparent;color:var(--deep);border:1px solid var(--line);min-height:36px;padding:4px 12px;font-size:14px}
+ul.items{list-style:none;padding:0;margin:0}
+ul.items li{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+ul.items li.done .tx{text-decoration:line-through;color:var(--mut)}
+ul.items .tx{flex:1;overflow-wrap:anywhere}
+ul.items .meta{display:block;font-size:13px;color:var(--mut)}
+.acts{display:flex;gap:6px;flex:none}
+.status{font-size:13px;color:var(--mut);min-height:1em}
+.prod{display:flex;flex-direction:column;gap:6px}
+.prod .pr{font-family:Marcellus,serif;font-size:24px;color:var(--deep);white-space:nowrap}
+.prod .ln{font-size:14px;color:var(--mut)}
+.quote{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+.quote p{margin:6px 0 10px}
+details{border-top:1px solid var(--line);padding:12px 0}
+summary{cursor:pointer;font-weight:700;color:var(--deep)}
+footer{max-width:1240px;margin:auto;padding:0 max(5vw,16px) 40px;font-size:13px;color:var(--mut)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);font-weight:700;color:var(--mut);text-align:left}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){#today{transition:transform .8s ease}}
+.calday{margin:14px 0 4px;font:400 19px/1.3 Marcellus,serif;color:var(--deep)}.calday.hoje::after{content:"hoje";margin-left:8px;font:700 12px "Nunito Sans",sans-serif;background:var(--lil);color:#fff;padding:2px 8px;border-radius:99px;vertical-align:middle}.calsem>summary{font-weight:700;cursor:pointer;padding:10px 0}.calsem{border-bottom:1px solid var(--line)}.calleg summary{cursor:pointer;color:var(--deep);font-size:13px}.calleg p{white-space:pre-line;font-size:14px;margin:6px 0}.calleg{border:0;padding:4px 0 0}.calleg summary{display:block;padding:0;font-weight:700}.calsem>summary{padding:12px 0}@media(max-width:600px){#cal .stack td{flex-wrap:wrap}#cal .calleg{flex-basis:100%;text-align:left}}.tag.f{background:#f6dede;color:#8a2c2c}.tag.ok{background:#dcefe2;color:#245c38}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top"><div class="brand"><h1>Painel Grupo Brasil Holístico</h1><small>Projeto criado e executado por Bali Sunflowers by Déh Ponce · dezembro de 2026</small></div></header>
+<nav aria-label="Áreas do painel"><div class="tabs" id="tabs"></div></nav>
+<main>
+
+<section class="view" id="inicio">
+<div class="block" style="margin-top:0"><h2>Projetos em andamento</h2><p class="note" style="margin-top:0">Clique para abrir o projeto. Todos ficam na aba <a href="#projetos">Projetos</a>.</p><div class="grid g4" id="pj-ini"></div></div>
+<div class="hero">
+ <div class="ringbox"><h2 style="margin:4px 4px 0">A roda do mês</h2><p class="note" style="margin:4px">Cada ponto é um compromisso fixo. O marcador mostra o dia de hoje.</p><div class="fig"><svg id="ring" role="img" aria-label="Calendário circular dos vencimentos do mês"></svg></div></div>
+ <div>
+  <h2>Próximos vencimentos</h2>
+  <ul class="due" id="due"></ul>
+  <p class="note" style="margin-top:10px">Datas nominais. Confira guias oficiais, feriados e fins de semana antes de pagar.</p>
+ </div>
+</div>
+<div class="grid g2 block">
+ <div class="card"><h3>Avisos e urgências</h3><p class="note">O que a equipe precisa resolver agora. Qualquer pessoa com acesso de edição pode incluir e marcar como feito.</p>
+  <form class="add" data-list="avisos"><input id="in-avisos" placeholder="Ex.: confirmar guia do pró-labore" aria-label="Novo aviso" required><button>Incluir</button></form>
+  <ul class="items" id="ls-avisos"></ul><p class="status" id="st-avisos"></p></div>
+ <div class="card"><h3>Metas do mês</h3><p class="note">Combinadas entre os sócios no início de cada mês.</p>
+  <form class="add" data-list="metas"><input id="in-metas" placeholder="Ex.: fechar o catálogo com links de venda" aria-label="Nova meta" required><button>Incluir</button></form>
+  <ul class="items" id="ls-metas"></ul><p class="status" id="st-metas"></p></div>
+</div>
+<div class="block"><h2>Pendências de alta prioridade</h2><p class="lead">Itens que o dossiê marca para validar primeiro.</p>
+<div class="grid g3" id="pend-alta"></div></div>
+</section>
+
+<section class="view" id="projetos">
+<h2>Projetos</h2>
+<p class="lead">Cada projeto passa pelas mesmas etapas: da ideia às métricas. Escreva direto nos campos: tudo é salvo sozinho quando você sai do campo.</p>
+<div class="grid g4 block" id="pj-resumo"></div>
+<p class="status" id="pj-st"></p>
+<div id="pj-grupos"></div>
+<div class="block card b"><h3>Novo projeto</h3><form id="pj-novo" class="pjnovo"><input id="pj-nome" maxlength="80" required placeholder="Nome do projeto. Ex.: Leitura do Dinheiro 2027" aria-label="Nome do projeto"><select id="pj-tipo" aria-label="Tipo de projeto"></select><button>Criar projeto</button></form></div>
+</section>
+
+<section class="view" id="estrategia">
+<h2>Estratégia</h2>
+<p class="lead">Quem somos, aonde queremos chegar e como vamos chegar lá. Os campos em branco são para escrever direto: tudo é salvo quando você sai do campo.</p>
+
+<div class="block"><h2>Missão, visão e valores</h2>
+<p class="note" style="margin-top:0">Visão e valores foram construídos a partir da missão. São uma proposta para os sócios aprovarem ou reescreverem.</p>
+<div class="grid g3">
+ <div class="card b"><span class="tag">Missão</span><h3 style="margin-top:8px">Por que existimos</h3><p style="margin:0">Transformar percepção espiritual em clareza aplicável e conduzir pessoas à autonomia por meio de práticas, leituras, cursos e experiências.</p></div>
+ <div class="card"><span class="tag w">Visão · proposta</span><h3 style="margin-top:8px">Aonde queremos chegar</h3><p style="margin:0">Ser a principal referência brasileira em espiritualidade para a vida real: o lugar onde as pessoas aprendem a cuidar da própria energia todos os dias, com leituras, comunidade e formação.</p></div>
+ <div class="card"><span class="tag w">Valores · proposta</span><h3 style="margin-top:8px">O que não negociamos</h3><ul style="padding-left:20px;margin:0"><li><b>Vida real:</b> práticas simples, que cabem na rotina.</li><li><b>Verdade:</b> nada de promessa de cura ou resultado garantido.</li><li><b>Cuidado:</b> cada leitura é única e cada dado é protegido.</li><li><b>Autonomia:</b> ensinar a pessoa a cuidar de si.</li><li><b>Acolhimento:</b> sem medo e sem culpa.</li><li><b>Constância:</b> pouco todo dia vale mais que muito de vez em quando.</li></ul></div>
+</div>
+<div class="grid g2 block">
+ <div><label class="eflab">Visão aprovada pelos sócios</label><textarea data-ef="visao" placeholder="Escreva aqui a visão final, quando estiver aprovada."></textarea><div class="pjsv"></div></div>
+ <div><label class="eflab">Valores aprovados pelos sócios</label><textarea data-ef="valores" placeholder="Escreva aqui os valores finais, um por linha."></textarea><div class="pjsv"></div></div>
+</div></div>
+
+<div class="block"><h2>Estratégia simplificada</h2>
+<p class="note" style="margin-top:0">Toda estratégia começa por uma visão clara: 1) defina aonde quer chegar, 2) veja como está hoje e o que precisa melhorar, 3) crie um plano de ação.</p>
+<div class="flow"><span>2. Situação atual</span><i>→</i><span>A</span><i>→</i><span>B</span><i>→</i><span>C</span><i>→</i><span>1. Objetivo</span></div>
+<div class="grid g3 block">
+ <div class="card"><span class="tag">1</span><h3 style="margin-top:8px">Aonde queremos chegar</h3><p class="note" style="margin-top:0">Um resultado específico, que dá para medir, com prazo e ligado ao nosso porquê.</p>
+  <label class="eflab">Objetivo</label><textarea data-ef="obj_resultado" placeholder="Ex.: chegar a 1.000 assinantes ativos na Roda até dezembro de 2027."></textarea><div class="pjsv"></div>
+  <label class="eflab">Prazo</label><textarea data-ef="obj_prazo" rows="1" placeholder="Ex.: 31/12/2027"></textarea><div class="pjsv"></div>
+  <label class="eflab">Por que mudar? O que está em risco se nada mudar?</label><textarea data-ef="obj_porque"></textarea><div class="pjsv"></div>
+  <label class="eflab">Visão de longo prazo</label><textarea data-ef="obj_longo"></textarea><div class="pjsv"></div></div>
+ <div class="card"><span class="tag">2</span><h3 style="margin-top:8px">Como estamos hoje</h3><p class="note" style="margin-top:0">Foque no problema real, não nos sintomas.</p><div id="ef-diag"></div></div>
+ <div class="card"><span class="tag">3</span><h3 style="margin-top:8px">Como vamos chegar lá</h3><p class="note" style="margin-top:0">De 3 a 5 iniciativas, com pessoas, prazo e orçamento. Para ter resultados diferentes, é preciso fazer coisas diferentes.</p>
+  <label class="eflab">Como vamos acompanhar o plano</label><textarea data-ef="acomp" placeholder="Ex.: reunião dos sócios toda segunda, 30 minutos, olhando as métricas de cada iniciativa."></textarea><div class="pjsv"></div></div>
+</div>
+<div class="grid g2 block" id="ef-ini"></div>
+</div>
+
+<div class="block"><h2>Planejamento, plano e projeto</h2>
+<div class="grid g3">
+ <div class="card"><span class="tag">Planejamento</span><h3 style="margin-top:8px">Levantar e ter ideias</h3><p style="margin:0">É o processo para chegar a um plano: entender o desafio, olhar para o público envolvido e gerar ideias de ações.</p><p class="note">Aqui no painel: o bloco "Como estamos hoje" e o Banco de ideias.</p></div>
+ <div class="card"><span class="tag">Plano de ação</span><h3 style="margin-top:8px">Escolher o quê e quando</h3><p style="margin:0">Mostra os objetivos, as estratégias e todas as ações, com métricas, cronograma e orçamento.</p><p class="note">Aqui no painel: o objetivo e as iniciativas desta aba.</p></div>
+ <div class="card"><span class="tag">Projeto</span><h3 style="margin-top:8px">Detalhar como fazer</h3><p style="margin:0">É o detalhe de cada ação: as atividades para ela acontecer. Por exemplo, lançar o Mapa Astrológico 2027.</p><p class="note">Aqui no painel: a aba <a href="#projetos">Projetos</a>.</p></div>
+</div></div>
+<p class="status" id="ef-st"></p>
+</section>
+
+<section class="view" id="quem-somos">
+<h2>Quem somos</h2>
+<p class="lead">O ecossistema Gabi Rivetti reúne educação espiritual, autoconhecimento, práticas energéticas, astrologia, radiestesia e experiências de desenvolvimento pessoal. Combina produtos digitais, serviços personalizados, comunidade recorrente e métodos próprios.</p>
+<div class="grid g2">
+ <div class="card b"><h3>Missão</h3><p>Transformar percepção espiritual em clareza aplicável e conduzir pessoas à autonomia por meio de práticas, leituras, cursos e experiências.</p><p class="note">Visão, valores e plano estratégico: aba <a href="#estrategia">Estratégia</a>.</p></div>
+ <div class="card"><h3>Cultura e jeito de falar</h3><p>Espiritualidade aplicada à vida real. Autonomia em vez de dependência. Acolhimento sem culpa, medo ou promessas milagrosas. Continuidade em vez de soluções instantâneas.</p><p>Comunicação próxima, inteligente, simples, responsável e não fatalista. A voz é da Gabi, mas a rotina administrativa não deve depender dela.</p></div>
+</div>
+<div class="block grid g2">
+ <div><h3>Quem é Gabi Rivetti</h3>
+ <p>Gabriella Rivetti é fundadora, CEO, criadora de métodos, educadora e a referência da marca. A curiosidade espiritual vem da infância. Aos 19 anos conheceu a meditação pelo teatro e seguiu estudando por conta própria. Estudou Reiki e técnicas energéticas, morou cerca de cinco anos em Portugal e lá criou o Portugal Holístico, que virou um negócio digital.</p>
+ <p>A trajetória passa pelo Movimento Medita Brasil, livros, blog e cursos como Lei da Abundância, Equilibre-se em 21 Dias e Formação de Professores de Meditação. A astrologia veio antes da radiestesia: os Mapas Kármicos antecederam as Leituras Radiestésicas, depois estruturadas em método próprio de 50 perguntas. A maternidade orientou a busca por liberdade, presença familiar e uma empresa sustentável. Formação em Marketing concluída em 2025.</p>
+ <p class="note">Números citados em fevereiro de 2026, autodeclarados: mais de 15 cursos e técnicas, mais de 23 mil alunos e Roda com mais de 200 participantes ativos. Atualizar antes de usar em material externo.</p></div>
+ <div><h3>Como o grupo cresce</h3>
+ <div class="flow"><span>Leitura</span><i>→</i><span>Autotratamento</span><i>→</i><span>Roda</span><i>→</i><span>Formação Selunarya</span></div>
+ <p class="note">Escada histórica. Nem todo cliente precisa seguir a mesma sequência.</p>
+ <p>Radiestesia puxa vendas e autoridade. A Roda garante recorrência. Selunarya é método e formação. Modo Zen é expansão.</p>
+ <h3 style="margin-top:20px">Para quem falamos</h3>
+ <p>Mulheres de 28 a 55 anos, sensíveis, funcionais por fora e muitas vezes sobrecarregadas. Também homens e público internacional. Quatro grupos: quem busca clareza pontual, quem pratica autoconhecimento contínuo, alunos de técnicas e terapeutas ou futuros profissionais.</p></div>
+</div>
+<div class="block"><h2>Marcas e unidades</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Marca</th><th>Papel</th><th>Situação</th></tr></thead><tbody id="marcas"></tbody></table></div></div>
+</section>
+
+<section class="view" id="equipe">
+<h2>Equipe e responsabilidades</h2>
+<p class="lead">Quem faz o quê. Funções marcadas "a mapear" ainda precisam ser descritas.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Pessoa</th><th>Área</th><th>Responsabilidade</th></tr></thead><tbody id="pessoas"></tbody></table></div>
+<div class="grid g2 block">
+ <div class="card"><h3>Sociedade</h3><p><b>BRASIL HOLISTICO NEGOCIOS ONLINE LTDA.</b> Contrato social registrado na Junta Comercial de São Paulo em 27/11/2026.</p><p>Gabi 60%, Jader 20% e Déborah 20%. Distribuição de lucros até o dia 15 do mês seguinte, conforme o resultado da contabilidade.</p><p class="note">Documentos na pasta Contratos do Drive. Dados pessoais dos sócios ficam só lá, fora do painel e do Trello.</p></div>
+ <div class="card"><h3>Quem aprova o quê</h3><ul style="padding-left:20px;margin:0"><li>Carol Lucena prepara e confere as demandas administrativas.</li><li>Sócio autorizado aprova e libera pagamentos.</li><li>Contabilidade Foguete valida a classificação fiscal.</li><li>Responsáveis de produto tratam exceções de entrega.</li><li>CEO aprova mudanças estratégicas.</li></ul><p style="margin-top:10px"><b>Regra do contrato:</b> até R$ 10.000,00, um sócio administrador assina sozinho. Acima disso, dois assinam juntos. Não vale dividir um pagamento para ficar abaixo do limite.</p><p class="note">Registrar quem aprovou, data e comprovante.</p></div>
+</div>
+</section>
+
+<section class="view" id="processos">
+<h2>Processos da empresa</h2>
+<p class="lead">O caminho que a cliente percorre e o que cada área faz, etapa por etapa. Os mesmos passos estão no Trello, em cartões que a equipe pode marcar e comentar.</p>
+<p><a href="https://trello.com/b/nLmaFbEI">Abrir o quadro Brasil Holístico · Central da Empresa no Trello</a></p>
+<div class="block"><h2>O caminho da cliente</h2>
+<div class="flow" id="jornada-flow"></div>
+<div class="grid g2" id="jornada" style="margin-top:16px"></div></div>
+<div class="block"><h2>O que cada área faz</h2><div class="grid g3" id="areas"></div></div>
+<div class="block"><h2>Passo a passo por área</h2><p class="lead">Toque no título para abrir. Itens marcados "proposta" ainda precisam do ok dos sócios.</p><div id="procs"></div></div>
+</section>
+
+<section class="view" id="produtos">
+<h2>Produtos e ofertas</h2>
+<p class="lead">Preços de referência. O que vale na hora da venda é a oferta ativa na Hotmart.</p>
+<div class="alert">Links da <a href="https://docs.google.com/spreadsheets/d/1LVh6RQ9dhn7pQzZp-BGEqlz36P4D1PcNrm4OmJBp4ys/edit">planilha oficial de produtos</a>. Antes de divulgar, coloque a origem no fim do link: <code>?src=story-21-11</code>, ou <code>&amp;src=...</code> quando o link já tiver um "?". Teste sempre.</div>
+<div class="grid g3" id="catalogo"></div>
+<div class="block"><h2>Explicação de cada produto</h2><p class="lead">Para a equipe explicar com segurança: o que é, o que a pessoa recebe, para quem é e como funciona. Fonte: páginas de vendas e Documento Matriz. Clique no produto para abrir.</p><div class="fichas" id="fichas"></div></div>
+<div class="block"><h2>Outras linhas</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Linha</th><th>Entrega e situação</th></tr></thead><tbody id="linhas"></tbody></table></div></div>
+<div class="grid g2 block">
+ <div class="card b"><h3>Black Friday 2026</h3><p>Protocolos 4 × R$ 97 e Combo Black R$ 247. LR 2027 a R$ 147 e Mapa 2027 a R$ 197 (a Hotmart ainda cobra R$ 147: corrigir). Arquivar ao fim da campanha.</p><p class="note">Preço de venda não é o que entra: numa assinatura de R$ 60, a comissão líquida registrada foi de R$ 52,47.</p></div>
+ <div class="card"><h3>Como organizar o catálogo</h3><p>Entrada: leituras express e serviços pontuais. Aprofundamento: leituras completas, mapas, tratamentos. Continuidade: Roda. Autonomia: cursos e formação. Expansão: portais, ferramentas, editora.</p><p class="note">Cada produto deve ter: código, marca, nome, tipo, público, preço cheio, ofertas, checkout, status, prazo, formato de entrega, responsável, formulário, prompt, checklist e data da última revisão.</p></div>
+</div>
+</section>
+
+<section class="view" id="producao">
+<h2>Métodos e produção</h2>
+<p class="lead">Como cada entrega é feita. Revisão humana antes de enviar, sempre.</p>
+<div class="grid g2" id="metodos"></div>
+<div class="block card b"><h3>Controle de qualidade</h3><p>Conferir cliente, pedido, produto, dados de entrada, versão do prompt, coerência técnica, personalização, tom de voz, arquivo final, canal e prazo.</p><p>Não prometer diagnóstico, cura ou resultado garantido. Nenhuma IA pode dizer que fez uma aferição física ou energética que não aconteceu.</p></div>
+<div class="block"><h2>Biblioteca de prompts</h2><p class="lead">Prompts de apoio. O prompt mestre de cada produto fica guardado à parte, com versão.</p><div id="prompts"></div></div>
+</section>
+
+<section class="view" id="atendimento">
+<h2>Atendimento</h2>
+<div class="flow" id="fluxo"></div>
+<p class="note">Cada passagem tem responsável e prazo. Se atrasar, registrar o motivo.</p>
+<div class="grid g2 block">
+ <div><h3>Situações e o que fazer</h3><div class="scroll"><table class="stack"><thead><tr><th>Situação</th><th>O que fazer</th></tr></thead><tbody id="eventos"></tbody></table></div></div>
+ <div><h3>Quem atende</h3><ul style="padding-left:20px"><li><b>Ângela:</b> recebe os dados, entrega, pós-entrega e dúvidas da Roda e dos produtos.</li><li><b>Carol Lucena:</b> problemas de pagamento (produto ou assinatura da Roda), comprovantes e contabilidade.</li><li><b>Beth:</b> vendas pelo WhatsApp.</li><li><b>Rosane:</b> vendas pelo Instagram.</li><li><b>Sócio autorizado:</b> descontos, exceções e conflitos.</li></ul>
+ <p class="note">Não prometer prazo, desconto, devolução ou resultado sem regra confirmada.</p></div>
+</div>
+<div class="block"><h2>Respostas prontas</h2><p class="lead">Troque o que está entre colchetes antes de enviar.</p><div class="grid g2" id="respostas"></div></div>
+</section>
+
+<section class="view" id="financeiro">
+<h2>Finanças</h2>
+<p class="lead">Recebimentos pela Hotmart. Saques vão para o Itaú. O Nubank também faz parte da operação (finalidade a confirmar).</p>
+<div class="alert">Nada de senhas, códigos de acesso ou dados bancários completos neste painel. Use um cofre de senhas.</div>
+<div class="grid g2">
+ <div class="card"><h3>Rotina Hotmart, todo dia ou a cada dois dias</h3><ol class="steps"><li>Ver o saldo disponível para saque.</li><li>Deixar cerca de R$ 4.000,00 na plataforma para os pagamentos feitos por lá.</li><li>Olhar os compromissos próximos e sacar o excedente para o Itaú, dentro da alçada.</li><li>Registrar data, valor, comprovante e status.</li><li>Confirmar a entrada no Itaú e lançar como transferência interna, não como nova receita.</li></ol></div>
+ <div class="card"><h3>Como pagar (proposta)</h3><ol class="steps"><li>Juntar obrigação, fechamento ou nota.</li><li>Conferir favorecido, competência, valor e vencimento.</li><li>Checar se não está duplicado.</li><li>Pedir aprovação.</li><li>Pagar pela conta autorizada.</li><li>Anexar o comprovante no Trello e marcar como pago.</li></ol><p class="note">Fixos e variáveis em registros separados, mesmo quando são da mesma pessoa.</p></div>
+</div>
+<div class="block"><h2>Pagamentos da equipe</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Dia</th><th>Pessoa</th><th>Tipo</th><th>Valor</th><th>Observação</th></tr></thead><tbody id="colab"></tbody></table></div>
+<p class="note">Fixos somam <b id="tot-fixo"></b> por mês. Fechamentos variáveis (Ângela, Rosane, Cleber, Carol) vêm à parte, nos dias 1 e 15.</p>
+<div class="card b" style="margin-top:16px"><h3>Pagamentos sem nota fiscal</h3><p>Adriana, Karen e Beth recebem por Pix feito por um dos sócios, depois de transferência para a conta dele. Esse fluxo precisa ser levado à Contabilidade Foguete para confirmar documentação e tratamento fiscal.</p><p class="note">Guardar os dois comprovantes, identificar o sócio que repassou e não lançar a despesa duas vezes.</p></div></div>
+<div class="block"><h2>Boletos e impostos</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Dia</th><th>Obrigação</th><th>Valor</th></tr></thead><tbody id="obrig"></tbody></table></div>
+<p class="note">Compromissos mensais conhecidos: equipe fixa R$ 1.900,00 + contabilidade R$ 1.621,00 + imposto estimado do pró-labore R$ 1.507,53 = <b>R$ 5.028,53</b>. Não é o custo total da empresa.</p></div>
+<div class="grid g2 block">
+ <div class="card"><h3>Conferência semanal</h3><p>Conferir os extratos com a dashboard. Exportar a planilha de vendas da Hotmart e colocar na dashboard.</p><p class="note">Separar venda bruta, comissão líquida, saldo disponível, valor sacado e caixa no banco. Marcar cada lançamento como conciliado, pendente ou divergente.</p></div>
+ <div class="card"><h3>Contabilidade, até o dia 5</h3><p>No Drive da Contabilidade Foguete: notas dos colaboradores, notas das ferramentas (Jader envia) e extratos do Itaú, Nubank e Hotmart, organizados por mês.</p><p class="note">Separar pró-labore, distribuição de lucros, reembolso, adiantamento e pagamento a fornecedor.</p></div>
+</div>
+<div class="block card"><h3>Comprovantes no Trello</h3><p>Os comprovantes ficam na coluna do mês, um cartão por obrigação, no quadro <a href="https://trello.com/b/nLmaFbEI">Brasil Holístico · Central da Empresa</a>. No último dia útil, abrir a coluna do mês seguinte.</p></div>
+</section>
+
+<section class="view" id="roda">
+<h2>Roda da Gabi</h2>
+<p class="lead">"Espiritualidade, autoconhecimento e cuidado energético para a vida real." A Roda foi reformulada: virou uma plataforma de prática diária, leve e constante, com um Relatório Energético individual todo mês.</p>
+<p><a href="https://rodadagabi.com/lp">Página de vendas</a> · <a href="https://rodadagabi.com/a-roda">Sobre a Roda</a> · <a href="https://pay.hotmart.com/S104355238T?checkoutMode=10">Checkout da assinatura</a> · Instagram <a href="https://instagram.com/portaldaroda">@portaldaroda</a></p>
+<div class="grid g3">
+ <div class="card prod"><span class="tag">Mensal</span><span class="pr">R$ 80/mês</span><span class="ln">R$ 69,99 da Roda + R$ 10 do Relatório Energético. Renova todo mês, cancela quando quiser, sem multa.</span></div>
+ <div class="card prod"><span class="tag">Anual</span><span class="pr">12x R$ 75</span><span class="ln">R$ 64,99 + R$ 10 do relatório por mês. Inclui Leitura + mapas das 50 perguntas + Roda + autotratamento. Link do checkout a cadastrar.</span></div>
+ <div class="card prod"><span class="tag">Tutoras</span><span class="pr" style="font-size:20px">Adriana, Karen e Naty</span><span class="ln">Pagas no dia 1: Adriana e Karen R$ 200,00 cada, Naty R$ 300,00</span></div>
+</div>
+<div class="block card b"><h3>Campanha ZenBlack (11/11 a 30/11) e quem já era membro</h3><p>Fonte: projeto "ZenBlack · Roda da Gabi" no Claude. Quem já era assinante e renovou até 30/11 mantém o valor antigo: <b>R$ 60 no mensal</b> e <b>R$ 55 por mês no semestral ou anual</b>. A partir de dezembro valem os preços novos para quem entra.</p><p class="note">Garantia de 7 dias. Página da campanha: <a href="https://lp.gabirivetti.com.br/zen-black">lp.gabirivetti.com.br/zen-black</a>. Conferir na Hotmart quais ofertas estão ativas (mensal, anual e as de membro antigo) e se a campanha já foi encerrada.</p></div>
+<div class="block"><h2>Quatro pilares</h2><div class="grid g2" id="roda-pilares"></div></div>
+<div class="block"><h2>O que a pessoa recebe</h2><div class="grid g2" id="roda-areas"></div></div>
+<div class="grid g2 block">
+ <div class="card b"><h3>Relatório Energético, todo mês</h3><p>É o diferencial da Roda. A cada mês de assinatura, a pessoa recebe:</p><ul style="padding-left:20px;margin:0"><li>diagnóstico do campo energético</li><li>carta do Tarot para o momento, com uma pergunta</li><li>frequências em Hz, cristais, água solarizada, banho energético e animal de poder do ciclo</li><li>comandos quânticos</li><li>práticas e direcionamentos personalizados</li></ul></div>
+ <div class="card"><h3>O que muda na vida da pessoa</h3><ul style="padding-left:20px;margin:0"><li>A espiritualidade sai do "quando sobrar tempo" e vira rotina. Cinco minutos por dia já bastam.</li><li>Ela entende o momento que está vivendo e sabe o que praticar.</li><li>Ganha mais calma, clareza, presença e alinhamento.</li><li>Cuida da energia com apoio: rituais, Reiki emergencial (também para o pet) e comunidade.</li></ul><div class="flow" style="margin-top:12px"><span>Descubra</span><i>→</i><span>Pratique</span><i>→</i><span>Compartilhe</span><i>→</i><span>Evolua</span></div></div>
+</div>
+<div class="grid g2 block">
+ <div class="card"><h3>Para quem é</h3><p>Quem sente falta de constância na vida espiritual, quer se conhecer melhor, cuidar da energia todo dia, ter uma comunidade acolhedora e gosta de aprender e praticar.</p><p class="note">Não é para quem quer solução instantânea, acha que uma prática resolve tudo ou quer algo totalmente passivo. A porta de entrada é um quiz de 6 perguntas: "descubra por onde começar".</p></div>
+ <div class="card b"><h3>Quem pagou e quem está em aberto</h3><p>Essa lista vem da Hotmart. Exportar o relatório de assinaturas uma vez por semana e conferir: ativas, em atraso e canceladas.</p><p class="note">Assinatura com falha: orientar a atualizar o meio de pagamento pela Hotmart, sem pedir dados do cartão. Cancelamento: basta não renovar, o acesso vai até o fim do ciclo. Separar fim de renovação de reembolso.</p></div>
+</div>
+<div class="block alert"><b>Pendência de alta prioridade:</b> o botão "Roda da Gabi" do blog ainda leva ao checkout antigo (1 mês, sem renovação), que fala de um desafio de março. Trocar pelo checkout novo, tirar o antigo do ar e atualizar a planilha de produtos.</div>
+<details class="block"><summary>Modelo anterior, para comparação</summary><div class="quote"><p>R$ 60 por mês ou R$ 660 no anual à vista, com tratamento. Projeto de 365 estudos em áudio de 6 a 7 minutos. Abertura: "Olá, eu sou a Gabi Rivetti. Essa é a Roda da Gabi. E você está no Estudo [número]." Fechamento: "A gente se vê no próximo estudo. Um beijo no seu coração."</p></div></details>
+</section>
+
+<section class="view" id="faturamento">
+<h2>Faturamento mensal</h2>
+<p class="lead">Fechamento de cada mês: quanto entrou, quanto saiu e quais produtos mais venderam. A fonte é o <a href="https://painel.gabirivetti.com.br/dashboard" target="_blank" rel="noopener">Dashboard Financeira</a>, que precisa de login.</p>
+<div class="alert"><b>Os números ainda não estão aqui de propósito.</b> Este painel está aberto para qualquer pessoa com o link. Faturamento, gastos e lucro só entram quando o compartilhamento passar para pessoas específicas.</div>
+<div class="grid g2 block">
+ <div class="card"><h3>De onde vem cada informação</h3><ul><li><b>Vendas e valor recebido:</b> relatório da Hotmart importado no dashboard (nacional e internacional).</li><li><b>Origem da venda:</b> Meta (anúncios), Bio do Instagram, Blog, Artigos ou sem origem.</li><li><b>Gastos e anúncios:</b> planilha de despesas ligada ao dashboard.</li><li><b>Imposto e rateio:</b> calculados pelo próprio dashboard.</li></ul></div>
+ <div class="card"><h3>Como fechar o mês</h3><ol class="steps"><li>No dia 1, importar o relatório da Hotmart do mês anterior, do dia 1 ao último dia.</li><li>Conferir se todas as despesas do mês estão lançadas na planilha.</li><li>Anotar no fechamento: vendas, bruto, recebido, gastos, anúncios e líquido.</li><li>Listar os 5 produtos que mais venderam e a origem das vendas.</li><li>Comparar com o mês anterior e com a meta.</li><li>Levar as conclusões para a reunião dos sócios.</li></ol></div>
+</div>
+<div class="block"><h2>Ficha do fechamento</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Item</th><th>O que anotar</th></tr></thead><tbody>
+<tr><td>Vendas aprovadas</td><td>Quantidade de vendas no mês</td></tr>
+<tr><td>Faturamento bruto</td><td>Soma do valor das vendas</td></tr>
+<tr><td>Recebido</td><td>O que caiu de fato, depois das taxas da Hotmart</td></tr>
+<tr><td>Gastos</td><td>Equipe, ferramentas, contabilidade e outros</td></tr>
+<tr><td>Anúncios</td><td>Investimento em tráfego pago no mês</td></tr>
+<tr><td>Resultado</td><td>Recebido menos gastos, anúncios e impostos</td></tr>
+<tr><td>Produtos que mais venderam</td><td>Os 5 primeiros, por valor recebido</td></tr>
+<tr><td>Origem das vendas</td><td>Quanto veio de anúncio, Bio, Blog e Artigos</td></tr>
+<tr><td>Destaques</td><td>Lançamentos, campanhas, o que mudou</td></tr>
+</tbody></table></div></div>
+<div class="block card b"><h3>O que olhar todo mês</h3><ul><li>Quanto do recebido veio de anúncio e quanto veio sem anúncio.</li><li>Vendas "sem origem": quanto maior, menos dá para saber o que funcionou. Vale usar links com rastreio em todos os lugares.</li><li>Produtos de campanha (como o MEU 2027) contra os produtos de todo mês (leituras e Roda).</li><li>Peso da Roda da Gabi no total, porque ela é a receita que se repete.</li></ul></div>
+</section>
+
+<section class="view" id="ideias">
+<h2>Banco de ideias</h2>
+<p class="lead">Lugar para a Gabi (e a equipe) jogar ideias sem perder nenhuma. Depois a gente separa o que vira projeto.</p>
+<form class="add wide" data-list="ideias"><input id="in-ideias" placeholder="Escreva a ideia" aria-label="Nova ideia" required><select id="sel-ideias" aria-label="Marca"><option>Gabi Rivetti</option><option>Brasil Holístico</option><option>Roda da Gabi</option><option>Selunarya</option><option>Modo Zen</option><option>Outra</option></select><button>Guardar ideia</button></form>
+<ul class="items" id="ls-ideias"></ul><p class="status" id="st-ideias"></p>
+</section>
+
+<section class="view" id="conteudo">
+<h2>Criação de conteúdo</h2>
+<p class="lead">Área da Déborah (Déh Ponce): branding, posicionamento, social media, editorial, artigos, copy e roteiros.</p>
+<div class="grid g2">
+ <div class="card b"><h3>Quadro de produção</h3><p>O conteúdo anda da esquerda para a direita: Pauta, Roteiro, Produção, Aprovação da Gabi, Agendado, Postado. A coluna "Gabi precisa me entregar" mostra o que depende dela.</p><p><a href="https://trello.com/b/zzMDVAjt">Abrir o quadro Social Media e Comunicação no Trello</a></p></div>
+ <div class="card"><h3>Perfis e domínios</h3><p>gabirivetti.com.br, rodadagabi.com, @portugalholistico, @brasilholistico e portugalholistico.com.</p><p>Roda da Gabi: @portaldaroda.</p><p class="note">Os sites ainda mostram @gabirivetti (Roda) e @gabirivettii (blog). Corrigir: está nas pendências de alta prioridade.</p></div>
+</div>
+<div class="block" id="cal"><h2>Calendário de dezembro · Gabi Rivetti</h2>
+<p class="lead">Postagens da agência no perfil da Gabi: data, horário, formato e status. Fonte: <a href="https://docs.google.com/spreadsheets/d/1gtguoWJdwqemeOIndfNUY4kqBprjpYvtExRMs7UQl1g/edit" target="_blank" rel="noopener">planilha Calendário Gabi · Dezembro 2026</a> (versão 8), lida em 04/12/2026.</p>
+<div class="grid g4" id="cal-res"></div>
+<div class="grid g2 block">
+ <div class="card"><h3>A rotina de cada dia</h3><div class="scroll"><table class="stack"><thead><tr><th>Horário</th><th>O que sai</th></tr></thead><tbody>
+ <tr><td>09:00</td><td>Post novo, fundo creme ou branco (um dia cada). Nos dias 05, 12, 17, 18, 23, 30 e 31 sai o post com foto da Gabi, com o mesmo tema.</td></tr>
+ <tr><td>11:55</td><td>1º corte de vídeo (Reels), na sequência de cada vídeo</td></tr>
+ <tr><td>13:00</td><td>Post de humor, carrossel (domingo e terça) ou reel de frase</td></tr>
+ <tr><td>17:55</td><td>2º corte de vídeo (Reels)</td></tr>
+ <tr><td>19:00</td><td>Reel de frase, nas segundas e sextas em que o 13h já tem post</td></tr></tbody></table></div></div>
+ <div class="card b"><h3>Regras combinadas</h3><ul><li><b>Collab:</b> os posts creme e branco saem com convite para @leidaabundancia. Reels e humor só no perfil da Gabi.</li><li><b>Fundo creme e branco</b> substituem os posts antigos de fundo branco, que não estavam engajando.</li><li><b>Reels de frase:</b> segunda e sexta, agendados pelo Business Suite. Os outros posts vão pelo Windsor.</li><li><b>Natal, 25/12:</b> a Gabi posta a foto dela, e o post novo sai às 9h.</li></ul></div>
+</div>
+<div class="block alert" id="cal-falta"></div>
+<div class="block"><h2>Dia a dia</h2><p class="note">A semana de hoje já abre sozinha. Toque em "legenda" para ler o texto do post.</p><div id="cal-sem"></div></div>
+<script type="application/json" id="cal-dados">[["02/12","quarta","Venda","20:00","Reels (corte)","V3C02","Só Gabi","","Publicado"],["03/12","quinta","Autoridade · astrologia + radiestesia","11:30","Reels (corte)","Gabi_V3_Corte03 · Tão boa quanto a pergunta","Só Gabi","O pêndulo responde ao que você pergunta.\n\nPergunta confusa traz resposta confusa.\n\nPor isso eu levo tanto tempo construindo as perguntas das minhas leituras.\n\n#radiestesia #pendulo #astrologia #autoconhecimento #espiritualidade","Publicado"],["03/12","quinta","Autoridade · astrologia + radiestesia","12:30","Post fundo branco","Faça isso para não perder dinheiro nem a paciência num dia de impulso","Gabi + convite @leidaabundancia","O céu está calmo, mas o dia seguinte traz impulso e irritação.\n\nAproveite para adiantar o que pede atenção: pague o boleto, responda a mensagem pendente, confirme o compromisso.\n\nNo amor, não deixe o assunto delicado para depois.\n\nDurma cedo, porque a sexta pede calma por dentro.\n\nSalve este post para lembrar.\n\n#astrologia #signos #horoscopo #prosperidade #amor","Publicado"],["03/12","quinta","Autoridade · astrologia + radiestesia","13:30","Post com foto da Gabi","Página 2 dos novos designs · A ferida antiga (remanejado de 02/12)","Só Gabi","Às vezes a gente escolhe o mesmo tipo de pessoa e cobra o mesmo valor baixo pelo mesmo motivo: uma dor antiga que ainda fala mais alto.\n\nO céu abre uma janela de cura para olhar para ela com carinho.\n\nQuando a gente olha, ela pesa menos.\n\nComente seu signo que eu te envio o recado completo no direct.","Publicado"],["03/12","quinta","Autoridade · astrologia + radiestesia","15:00","Reels (corte)","Gabi_V3_Corte04 · Radiestesia para investigar","Só Gabi","Quando voltei para a radiestesia, eu já tinha anos de meditação, Reiki e astrologia.\n\nPassei a usar o pêndulo para investigar o que está acontecendo, onde, por quê e qual padrão está por trás.\n\n#radiestesia #pendulo #astrologia #autoconhecimento #espiritualidade","Publicado"],["04/12","sexta","Venda","11:30","Reels (corte)","Gabi_V3_Corte05 · O campo mostrou","Só Gabi","\"Nossa, como você sabia disso?\" Eu não sabia.\n\nO campo mostrou.\n\nMuitas vezes aparece algo que vem da mãe, da avó, de uma crença passada de geração em geração.\n\nComente RESPOSTAS para receber a sua leitura.\n\n#radiestesia #pendulo #astrologia #autoconhecimento #espiritualidade","Publicado"],["04/12","sexta","Venda","12:30","Post fundo branco","A mensagem impulsiva que pode custar caro no amor e no bolso","Gabi + convite @leidaabundancia","Marte faz tensão com Urano, e Mercúrio faz tensão com Júpiter.\n\nÉ o tipo de céu que dá vontade de mandar o áudio, fechar a compra por impulso e prometer mais do que dá conta.\n\nO pescoço e os ombros sentem.\n\nAntes de responder, coloque a mão no peito e conte até dez.\n\nVênus entra em Escorpião e o amor fica sem meio-termo pelas próximas semanas.\n\nQual é o seu impulso mais perigoso: falar demais ou gastar demais?\n\nMe conta aqui.\n\n#astrologia #signos #horoscopo #prosperidade #amor","Publicado"],["04/12","sexta","Venda","13:30","Post com foto da Gabi","Página 3 ou 4 · A mensagem impulsiva","Só Gabi","Sabe aquela mensagem que você escreve com raiva e envia antes de respirar?\n\nOu a compra feita só para aliviar a ansiedade?\n\nEste céu pede uma pausa antes de agir.\n\nE Vênus entra em Escorpião, deixando os sentimentos mais fundos.\n\nVocê responde na hora ou espera passar?\n\nComente seu signo e receba o recado completo.","Publicado"],["04/12","sexta","Venda","19:00","Reels (corte)","Gabi_V3_Corte06 · Os gráficos","Só Gabi","Sabe esses desenhos geométricos?\n\nSão os gráficos.\n\nCada um tem uma função: limpar, proteger, harmonizar, equilibrar.\n\nNa radiestesia a gente investiga e também harmoniza.\n\n#radiestesia #pendulo #astrologia #autoconhecimento #espiritualidade","Publicado"],["05/12","sábado","Atração","09:00","Post com foto da Gabi","Página 5 · Você se doou demais","Só Gabi","Quem cuida de todo mundo muitas vezes esquece de deixar o outro cuidar também.\n\nCom Vênus em Escorpião, as trocas ficam à mostra.\n\nAceitar um elogio, uma ajuda ou um pagamento justo também é prosperidade.\n\nMarque aquela amiga que dá tudo e não aceita nada.\n\nComente seu signo para receber o recado completo.","Agendado (Windsor)"],["05/12","sábado","Atração","11:55","Reels (corte)","Gabi_V3_Corte07 · Não substitui médico","Só Gabi","Radiestesia não substitui médico, psicólogo nem tratamento nenhum.\n\nEla soma.\n\nSe o corpo pede ajuda, procure o seu médico.\n\nE, se quiser, cuide também da sua energia.\n\n#radiestesia #pendulo #astrologia #autoconhecimento #espiritualidade","Agendado (Windsor)"],["05/12","sábado","Atração","17:55","Reels (corte)","Gabi_V3_Corte08 · Espiritualidade sem medo de perguntar","Só Gabi","Eu não aceito uma resposta só porque ela parece espiritual.\n\nTesto, comparo e pergunto de novo.\n\nA espiritualidade fica mais forte quando não tem medo de perguntar.\n\n#radiestesia #pendulo #astrologia #autoconhecimento #espiritualidade","Agendado (Windsor)"],["06/12","domingo","Conexão","09:00","Post fundo creme","O plano que pode mudar a sua vida financeira começa num rascunho","Gabi + convite @leidaabundancia","Mercúrio entrou em Sagitário, o signo da expansão, das viagens e dos estudos.\n\nA mente fica mais otimista e cheia de ideias.\n\nPegue um caderno e escreva o que você quer no amor e no dinheiro: quanto quer ganhar, como quer se sentir numa relação, que curso quer fazer.\n\nÉ só rascunho.\n\nA Lua Nova chega em dois dias, e aí sim é hora de escolher.\n\nMe conta: qual é o primeiro item da sua lista?\n\n#astrologia #signos #horoscopo #prosperidade #amor","Agendado (Windsor)"],["06/12","domingo","Conexão","11:55","Reels (corte)","Gabi_V1_Corte01 · A pergunta que me acompanha","Só Gabi","O que existe por trás daquilo que a gente vive?\n\nEssa pergunta me acompanha há mais de dez anos.\n\nVou te contar esse caminho em partes.\n\nMe segue para ver as próximas.\n\n#radiestesia #pendulo #astrologia #autoconhecimento #espiritualidade","Agendado (Windsor)"],["06/12","domingo","Conexão","13:00","Post com foto da Gabi","Carrossel · Pequenas coisas que fazem a diferença","Só Gabi","Pequenas coisas que mudam o dia inteiro.\n\nQual dessas faz diferença para você?\n\nConta nos comentários e envie para alguém que precisa lembrar disso hoje.","Agendado (Windsor)"],["06/12","domingo","Conexão","17:55","Reels (corte)","Gabi_V1_Corte02 · Da meditação aos padrões","Só Gabi","Comecei a meditar com 18 anos e, com 23, a meditação já era o meu trabalho.\n\nEnsinando tanta gente, aprendi que quase todo mundo vive no automático.\n\nVocê consegue parar para se observar no seu dia?\n\n#radiestesia #pendulo #astrologia #autoconhecimento #espiritualidade","Agendado (Windsor)"],["07/12","segunda","Autoridade","09:00","Post fundo branco","Aceite isso sobre o que passou e o dinheiro volta a andar","Gabi + convite @leidaabundancia","A Lua chega em Sagitário e prepara a Lua Nova.\n\nAntes de pedir, vale aceitar: o relacionamento que acabou, o dinheiro que não veio, o plano que mudou.\n\nQuem fica brigando com o passado não tem a mão livre para segurar o que chega.\n\nPense no que você quer plantar, uma intenção para o amor e outra para o dinheiro.\n\nComente o seu signo que eu te digo onde está a sua virada.\n\n#astrologia #signos #horoscopo #prosperidade #amor","Agendado (Windsor)"],["07/12","segunda","Autoridade","11:55","Reels (corte)","Gabi_V1_Corte03 · Portugal Holístico","Só Gabi","Em Portugal eu criei o Portugal Holístico.\n\nOlhando hoje, entendo o porquê: eu sempre quis traduzir o que parecia distante em algo que qualquer pessoa pudesse usar na vida.\n\n#radiestesia #pendulo #astrologia #autoconhecimento #espiritualidade","Agendado (Windsor)"],["07/12","segunda","Autoridade","13:00","Post estático de humor","Estático · Sinais do universo 01 · Confio no tempo divino","Só Gabi","Entregar pro universo é fácil.\n\nDifícil é não ficar atualizando a página.\n\nVocê também é assim?\n\n#astrologia #humor #espiritualidade #signos #universo","Agendado (Windsor)"],["07/12","segunda","Autoridade","17:55","Reels (corte)","Gabi_V1_Corte04 · A mesma pergunta por portas diferentes","Só Gabi","Meditação, Reiki, astrologia, radiestesia.\n\nDe fora, parece que eu mudei de assunto várias vezes.\n\nDe dentro, era a mesma pergunta por portas diferentes.\n\nQual foi a sua primeira porta?\n\n#radiestesia #pendulo #astrologia #autoconhecimento #espiritualidade","Agendado (Windsor)"],["07/12","segunda","Autoridade","19:00","Reel de frase","Reel 01 · Você não ficou fria. Você ficou consciente.","Só Gabi","Tem um momento em que você para de se explicar demais e de aceitar menos do que merece.\n\nQuem olha de fora pode estranhar, mas só você sabe o quanto custou chegar aqui.\n\nEnvie para alguém que está nessa fase.\n\n#frases #reflexao #autoconhecimento #espiritualidade #energia","Agendar no Business Suite"],["08/12","terça","Conexão","09:00","Post fundo creme","Lua Nova em Sagitário: como escrever o pedido de amor e de dinheiro","Gabi + convite @leidaabundancia","A Lua Nova em Sagitário acontece às 21h52.\n\nSagitário é o arqueiro, e o arqueiro escolhe o alvo antes de soltar a flecha.\n\nÀ noite, escreva a sua intenção no presente, como se já fosse real: \"Eu vivo um amor tranquilo\", \"Eu ganho bem fazendo o que amo\".\n\nGuarde o papel até a Lua Cheia.\n\nMercúrio em oposição a Urano traz notícias de repente, então escolha bem o que você lê.\n\nQual é o seu pedido?\n\nEscreve aqui embaixo.\n\n#astrologia #signos #horoscopo #prosperidade #amor","Agendado (Windsor)"],["08/12","terça","Conexão","11:55","Reels (corte)","Gabi_V1_Corte05 · Como a astrologia entrou","Só Gabi","A astrologia entrou na minha vida como estudo e curiosidade, e me deu uma linguagem para os ciclos: por que tem fase em que tudo trava e fase em que tudo flui.\n\nQual é o seu signo?\n\n#radiestesia #pendulo #astrologia #autoconhecimento #espiritualidade","Agendado (Windsor)"],["08/12","terça","Conexão","13:00","Carrossel de humor","Carrossel · Essa sou eu","Só Gabi","E mesmo assim, aqui estamos: pagando boleto e acendendo vela.\n\nSe você também chegou assim, comenta um alienígena.\n\n#astrologia #humor #espiritualidade #signos #universo","Agendado (Windsor)"],["08/12","terça","Conexão","17:55","Reels (corte)","Gabi_V1_Corte06 · Astrologia e radiestesia se completam","Só Gabi","A astrologia mostra o desenho.\n\nA radiestesia investiga como isso aparece no seu campo agora.\n\nUma contextualiza, a outra investiga, e as duas levam ao autoconhecimento.\n\n#radiestesia #pendulo #astrologia #autoconhecimento #espiritualidade","Agendado (Windsor)"],["09/12","quarta","Venda","09:00","Post fundo branco","O primeiro passo depois do pedido separa o sonho do dinheiro na conta","Gabi + convite @leidaabundancia","O ciclo novo começou, e ele pede um passo pequeno na direção da sua intenção.\n\nSe o pedido é amor, mande a mensagem, aceite o convite, apareça.\n\nSe é dinheiro, mande o orçamento, atualize a sua bio, faça a proposta.\n\nA Lua Nova planta, mas quem rega é você.\n\nQue passo você vai dar?\n\nMe conta aqui.\n\n#astrologia #signos #horoscopo #prosperidade #amor","Agendado (Windsor)"],["09/12","quarta","Venda","11:55","Reels (corte)","Gabi_V1_Corte07 · Uma espiritualidade que pergunta","Só Gabi","Sou espiritual e questiono muito.\n\nPergunto, pesquiso, testo, comparo.\n\nAcredito numa espiritualidade que não tem medo de perguntar.\n\nVocê também é assim?\n\n#radiestesia #pendulo #astrologia #autoconhecimento #espiritualidade","Agendado (Windsor)"],["09/12","quarta","Venda","13:00","Post estático de humor","Estático · Karma e ex 01 · Cortei o cordão energético","Só Gabi","Encerrei nos dois planos, o espiritual e o digital.\n\nMarca aquela amiga que precisa fazer o mesmo.\n\n#astrologia #humor #espiritualidade #signos #universo","Agendado (Windsor)"],["09/12","quarta","Venda","17:55","Reels (corte)","Gabi_V1_Corte08 · Traduzir o complexo","Só Gabi","A minha alegria é ouvir alguém dizer: nossa, finalmente eu entendi.\n\nQual assunto espiritual você sempre achou complicado?\n\nDeixe aqui, que eu posso falar dele.\n\n#radiestesia #pendulo #astrologia #autoconhecimento #espiritualidade","Agendado (Windsor)"],["10/12","quinta","Autoridade · astrologia + radiestesia","09:00","Post fundo creme","O que estava travado na sua vida financeira começa a andar","Gabi + convite @leidaabundancia","Saturno passou meses retrógrado e volta a andar em Áries.\n\nEle é o planeta do tempo e da responsabilidade, e quando volta a andar, o que estava parado se mexe.\n\nPode ser um pagamento que finalmente sai, um projeto que destrava ou uma relação que pede um compromisso mais sério.\n\nBom momento para retomar o que você deixou de lado.\n\nComente o seu signo que eu te conto o que volta a andar para você.\n\n#astrologia #signos #horoscopo #prosperidade #amor","Agendado (Windsor)"],["10/12","quinta","Autoridade · astrologia + radiestesia","11:55","Reels (corte)","Gabi_V1_Corte09 · Quem eu sou","Só Gabi","Se você está chegando agora, prazer, eu sou a Gabi.\n\nPassei mais de uma década investigando o invisível para ajudar as pessoas a entenderem o que estão vivendo.\n\nFica comigo por aqui.\n\n#radiestesia #pendulo #astrologia #autoconhecimento #espiritualidade","Agendado (Windsor)"],["10/12","quinta","Autoridade · astrologia + radiestesia","13:00","Post estático de humor","Estático · Sinais do universo 03 · Esperando dar 11:11","Só Gabi","Quem nunca usou um 11:11 como desculpa?\n\nConta aqui o seu número favorito do universo.\n\n#astrologia #humor #espiritualidade #signos #universo","Agendado (Windsor)"],["10/12","quinta","Autoridade · astrologia + radiestesia","17:55","Reels (corte)","Gabi_V2_Corte01 · Um peso invisível","Só Gabi","Cansaço que não passa, ansiedade sem nome, a sensação de que as respostas antigas não funcionam mais.\n\nEu vejo a transição planetária todos os dias nas leituras.\n\nVocê tem sentido esse peso?\n\n#radiestesia #pendulo #astrologia #autoconhecimento #espiritualidade","Agendado (Windsor)"],["11/12","sexta","Venda","09:00","Post fundo branco","Diga não a este convite e proteja o seu dinheiro","Gabi + convite @leidaabundancia","Fim de ano chega com amigo secreto, confraternização, viagem e presente.\n\nCom Saturno andando de novo, o céu pede responsabilidade.\n\nRevise os compromissos e confirme só o que cabe na sua agenda, no seu corpo e na sua conta.\n\nNo amor, combine com quem está ao seu lado onde e com quem vão passar as festas, antes que vire briga.\n\nVocê é de dizer sim para tudo?\n\nMe conta aqui.\n\n#astrologia #signos #horoscopo #prosperidade #amor","Agendado (Windsor)"],["11/12","sexta","Venda","11:55","Reels (corte)","Gabi_V2_Corte02 · Você não está falhando","Só Gabi","Antes você dava conta e agora não dá mais?\n\nVocê não está falhando.\n\nSó está andando com um mapa antigo num caminho que mudou.\n\nEnvie para quem precisa ouvir isso hoje.\n\n#radiestesia #pendulo #astrologia #autoconhecimento #espiritualidade","Agendado (Windsor)"],["11/12","sexta","Venda","13:00","Post estático de humor","Estático · Sinais do universo 06 · Quero abundância sem provação","Só Gabi","Abundância também pode chegar leve.\n\nEscreve aqui embaixo: eu recebo com tranquilidade.\n\n#astrologia #humor #espiritualidade #signos #universo","Agendado (Windsor)"],["11/12","sexta","Venda","17:55","Reels (corte)","Gabi_V2_Corte03 · Não é preguiça","Só Gabi","Muita gente se culpa e chama isso de preguiça, de falta de disciplina ou de fraqueza.\n\nMuitas vezes é o sistema inteiro pedindo uma reorganização.\n\nRespira.\n\n#radiestesia #pendulo #astrologia #autoconhecimento #espiritualidade","Agendado (Windsor)"],["11/12","sexta","Venda","19:00","Reel de frase","Reel 06 · Quanto mais você evolui, menos... (conferir a frase completa)","Só Gabi","Evoluir muda o que pesa e o que você aceita.\n\nSalve este lembrete e conte nos comentários o que deixou de te afetar.\n\n#frases #reflexao #autoconhecimento #espiritualidade #energia","Agendar no Business Suite"],["12/12","sábado","Atração","09:00","Post com foto da Gabi","Página 6 · O amor fica mais leve","Só Gabi","O céu está gostoso para o romance: um encontro, uma conversa carinhosa, uma reconciliação.\n\nAo mesmo tempo, Júpiter começa a andar para trás e pergunta onde você gasta para ser vista.\n\nPresente caro, roupa nova, restaurante chique: você faz isso por prazer ou para provar alguma coisa?\n\nComente seu signo e receba o recado completo.","Agendado (Windsor)"],["12/12","sábado","Atração","11:55","Reels (corte)","Gabi_V2_Corte04 · Como saber o que precisa ser olhado","Só Gabi","Como saber o que precisa ser olhado?\n\nO pêndulo não decide por você.\n\nEle aponta onde a energia está presa: uma crença, uma ansiedade, um padrão de família.\n\nComente RESPOSTAS para saber como funciona a leitura.\n\n#radiestesia #pendulo #astrologia #autoconhecimento #espiritualidade","Agendado (Windsor)"],["12/12","sábado","Atração","17:55","Reels (corte)","Gabi_V2_Corte05 · O próximo passo é o silêncio","Só Gabi","Enxergar não basta.\n\nDepois vem o silêncio, que é onde você digere o que descobriu.\n\nSem pausa, qualquer cuidado vira mais uma tarefa na lista.\n\nQuantos minutos de silêncio você teve hoje?\n\n#radiestesia #pendulo #astrologia #autoconhecimento #espiritualidade","Agendado (Windsor)"],["13/12","domingo","Conexão","09:00","Post fundo creme","O descanso que faz você ganhar mais","Gabi + convite @leidaabundancia","O céu está calmo, e a semana que vem é das mais puxadas no trabalho.\n\nUse o domingo para descansar de verdade: sem planilha e sem culpa.\n\nSe estiver com alguém, fique perto sem pressa.\n\nSe estiver sozinha, cuide de você como cuidaria de quem ama.\n\nDescanso também é investimento.\n\nO que você vai fazer por você?\n\n#astrologia #signos #horoscopo #prosperidade #amor","Agendado (Windsor)"],["13/12","domingo","Conexão","11:55","Reels (corte)","Gabi_V2_Corte06 · Quem atravessa a porta é você","Só Gabi","A leitura mostra a porta, mas quem atravessa é você.\n\nNinguém faz essa parte por você, e isso quer dizer que o poder está nas suas mãos.\n\nSalve para lembrar.\n\n#radiestesia #pendulo #astrologia #autoconhecimento #espiritualidade","Agendado (Windsor)"],["13/12","domingo","Conexão","13:00","Carrossel de humor","Carrossel · Minha tribo","Só Gabi","Poucos, mas do mesmo planeta.\n\nMarca aqui a sua tribo.\n\n#astrologia #humor #espiritualidade #signos #universo","Agendado (Windsor)"],["13/12","domingo","Conexão","17:55","Reels (corte)","Gabi_V2_Corte07 · A leitura e o GPS","Só Gabi","A leitura é o GPS.\n\nQuem dirige é você.\n\nPequenos hábitos todos os dias valem mais do que uma grande mudança que dura uma semana.\n\nComente RESPOSTAS para receber a sua.\n\n#radiestesia #pendulo #astrologia #autoconhecimento #espiritualidade","Agendado (Windsor)"],["14/12","segunda","Autoridade","09:00","Post fundo branco","O caminho que você procura no amor e no trabalho começa a ficar claro","Gabi + convite @leidaabundancia","O Nodo Norte, o ponto do mapa que mostra para onde a alma quer crescer, volta a andar para frente.\n\nA sensação é de que o caminho fica mais nítido.\n\nCom Marte em Virgem, a semana pede mãos na massa: feche as pendências do trabalho, uma por vez, e cobre o que está em aberto.\n\nNo amor, observe quem caminha junto e quem só aparece quando convém.\n\nComente o seu signo que eu te mostro a direção da sua semana.\n\n#astrologia #signos #horoscopo #prosperidade #amor","Agendado (Windsor)"],["14/12","segunda","Autoridade","11:55","Reels (corte)","Gabi_V2_Corte08 · Três coisas para quem está travada","Só Gabi","Três coisas para quem se sente travada: entender o momento coletivo, enxergar onde a energia está presa e sustentar a mudança com silêncio e cuidado diário.\n\nVocê não precisa fazer isso sozinha.\n\nSalve e envie para uma amiga.\n\n#radiestesia #pendulo #astrologia #autoconhecimento #espiritualidade","Agendado (Windsor)"],["14/12","segunda","Autoridade","13:00","Post estático de humor","Estático · Karma e ex 02 · O karma tava só parcelado","Só Gabi","Às vezes a volta do ex é só mais uma parcela da mesma lição.\n\nComenta um 💸 se você já pagou essa conta.\n\n#astrologia #humor #espiritualidade #signos #universo","Agendado (Windsor)"],["14/12","segunda","Autoridade","17:55","Reels (corte)","Gabi_V4_Corte01 · Você não está errada","Só Gabi","Já leu a descrição do seu signo e pensou que não tinha nada a ver com você?\n\nVocê não está errada.\n\nTalvez outras forças estejam pedindo espaço agora.\n\nComente o seu signo.\n\n#radiestesia #pendulo #astrologia #autoconhecimento #espiritualidade","Agendado (Windsor)"],["14/12","segunda","Autoridade","19:00","Reel de frase","Reel 02 · Você não perdeu a paciência. Você ganhou limite.","Só Gabi","Dizer não também é amor por você.\n\nQuando você coloca limite, as relações que valem a pena se ajustam.\n\nMarque alguém que aprendeu isso.\n\n#frases #reflexao #autoconhecimento #espiritualidade #energia","Agendar no Business Suite"],["15/12","terça","Conexão","09:00","Post fundo creme","Arrume este canto da casa e veja o dinheiro circular","Gabi + convite @leidaabundancia","Marte em Virgem segue dando energia para organizar.\n\nUse isso a seu favor: arrume a mesa de trabalho, a gaveta das contas, a carteira.\n\nAgradeça o que fica e deixe ir o que não serve mais.\n\nNa radiestesia a gente aprende que lugar parado é energia parada.\n\nUma casa arrumada ajuda o dinheiro e o afeto a circularem.\n\nQual canto da sua casa está pedindo atenção?\n\nMe conta aqui.\n\n#astrologia #signos #horoscopo #prosperidade #amor","Agendado (Windsor)"],["15/12","terça","Conexão","11:55","Reels (corte)","Gabi_V4_Corte02 · Uma linguagem para os ciclos","Só Gabi","A astrologia me deu uma linguagem para entender por que certas experiências se repetem na vida da gente: ciclos, padrões e temas que viemos viver.\n\n#radiestesia #pendulo #astrologia #autoconhecimento #espiritualidade","Agendado (Windsor)"],["15/12","terça","Conexão","13:00","Carrossel de humor","Carrossel · Eu e o universo","Só Gabi","Uma relação séria, com altos, baixos e muita ironia dos dois lados.\n\nEm qual fase com o universo você está hoje?\n\n#astrologia #humor #espiritualidade #signos #universo","Agendado (Windsor)"],["15/12","terça","Conexão","17:55","Reels (corte)","Gabi_V4_Corte03 · O mapa e o campo","Só Gabi","O seu signo conta quem você é, mas não conta como você está hoje.\n\nA astrologia mostra o mapa e a radiestesia investiga o campo.\n\nJuntas, mostram as duas coisas.\n\n#radiestesia #pendulo #astrologia #autoconhecimento #espiritualidade","Agendado (Windsor)"],["16/12","quarta","Venda","09:00","Post fundo branco","A tarefa que você adia está segurando um dinheiro que já é seu","Gabi + convite @leidaabundancia","A Lua em Peixes deixa a intuição alta, e Marte em Virgem dá disposição.\n\nÉ a combinação certa para terminar o que você começou.\n\nEscolha uma tarefa e vá até o fim, como quem dobra roupa limpa.\n\nMuitas vezes o dinheiro que falta está parado numa nota que não foi emitida ou num orçamento que não foi enviado.\n\nNo amor, termine também a conversa que ficou pela metade.\n\nQuem segura as rédeas é você.\n\nComente o seu signo.\n\n#astrologia #signos #horoscopo #prosperidade #amor","Agendado (Windsor)"],["16/12","quarta","Venda","11:55","Reels (corte)","Gabi_V4_Corte04 · Todo mundo tem os 12 signos","Só Gabi","Todo mundo tem os 12 signos dentro de si.\n\nVocê pode ser de Peixes e estar precisando da coragem de Áries agora.\n\nQual força está pedindo espaço em você?\n\n#radiestesia #pendulo #astrologia #autoconhecimento #espiritualidade","Agendado (Windsor)"],["16/12","quarta","Venda","13:00","Post estático de humor","Estático · Sinais do universo 02 · Pedi um sinal","Só Gabi","O universo responde, só que do jeito dele.\n\nQual foi o sinal mais irônico que você já recebeu?\n\n#astrologia #humor #espiritualidade #signos #universo","Agendado (Windsor)"],["16/12","quarta","Venda","17:55","Reels (corte)","Gabi_V4_Corte05 · A mesma queixa, caminhos diferentes","Só Gabi","A mulher que cuida de todo mundo e vive drenada pode estar com muito Câncer.\n\nOu pode estar faltando Capricórnio, a força do limite.\n\nA mesma queixa pode pedir caminhos diferentes.\n\nVocê se reconheceu?\n\n#radiestesia #pendulo #astrologia #autoconhecimento #espiritualidade","Agendado (Windsor)"],["17/12","quinta","Autoridade · astrologia + radiestesia","09:00","Post com foto da Gabi","Página 7 · A coragem está do seu lado","Só Gabi","Tem conversa que a gente ensaia no banho, no trânsito e antes de dormir, e na hora a voz some.\n\nA Lua Crescente chega com coragem para falar: pedir o aumento, cobrar o cliente, dizer o que sente.\n\nQual conversa você vem adiando?\n\nComente seu signo e receba o recado completo.","Agendado (Windsor)"],["17/12","quinta","Autoridade · astrologia + radiestesia","11:55","Reels (corte)","Gabi_V4_Corte06 · Os signos opostos","Só Gabi","Áries e Libra, Touro e Escorpião, Câncer e Capricórnio.\n\nMuitas vezes o equilíbrio que você procura está no signo oposto ao seu.\n\nQual é o seu oposto?\n\nConta aqui.\n\n#radiestesia #pendulo #astrologia #autoconhecimento #espiritualidade","Agendado (Windsor)"],["17/12","quinta","Autoridade · astrologia + radiestesia","17:55","Reels (corte)","Gabi_V4_Corte07 · O contexto e o detalhe","Só Gabi","Tem hora de plantar, hora de esperar e hora de colher.\n\nQuando você sabe em que ciclo está, para de brigar com o momento.\n\nEm qual dessas fases você está agora?\n\n#radiestesia #pendulo #astrologia #autoconhecimento #espiritualidade","Agendado (Windsor)"],["18/12","sexta","Venda","09:00","Post com foto da Gabi","Página 8 · O aspecto mais sortudo","Só Gabi","Sol e Júpiter em harmonia: o céu mais generoso do mês.\n\nÉ dia de pedir, de oferecer o seu trabalho e de aceitar o que chega sem diminuir.\n\nSe você tem uma proposta guardada, este é o dia.\n\nComente seu signo que eu te envio o recado completo no direct.","Agendado (Windsor)"],["18/12","sexta","Venda","11:55","Reels (corte)","FALTA: Vídeo 5 · O mapa das 50 perguntas (corte 1/4)","Só Gabi","","FALTA produzir"],["18/12","sexta","Venda","13:00","Reel de frase","Reel 03 · Você não está perdida. Você está se encontrando.","Só Gabi","Fase de mudança costuma parecer confusa por dentro.\n\nAs perguntas aumentam, as certezas antigas caem e, aos poucos, você volta para si.\n\nSalve para os dias em que esquecer disso.\n\n#frases #reflexao #autoconhecimento #espiritualidade #energia","Agendar no Business Suite"],["18/12","sexta","Venda","17:55","Reels (corte)","FALTA: Vídeo 5 · O mapa das 50 perguntas (corte 2/4)","Só Gabi","","FALTA produzir"],["19/12","sábado","Atração","09:00","Post fundo creme","Agradeça estas pessoas e a prosperidade encontra o caminho até você","Gabi + convite @leidaabundancia","O clima é de fim de ciclo, e à tarde a Lua entra em Touro, o signo do conforto e do dinheiro.\n\nOlhe para trás: quem te deu a primeira chance, quem indicou o seu trabalho, quem segurou a sua mão neste ano?\n\nMande uma mensagem simples de agradecimento.\n\nProsperidade também é reconhecer de onde ela veio.\n\nNo amor, agradeça quem esteve com você nos dias difíceis.\n\nPara quem você vai mandar essa mensagem?\n\n#astrologia #signos #horoscopo #prosperidade #amor","Agendado (Windsor)"],["19/12","sábado","Atração","11:55","Reels (corte)","FALTA: Vídeo 5 · O mapa das 50 perguntas (corte 3/4)","Só Gabi","","FALTA produzir"],["19/12","sábado","Atração","13:00","Post estático de humor","Estático · Karma e ex 03 · Sentem falta do que você aguentava calada","Só Gabi","Quando você para de aceitar tudo calada, algumas pessoas sentem a diferença.\n\nTudo bem.\n\n#astrologia #humor #espiritualidade #signos #universo","Agendado (Windsor)"],["19/12","sábado","Atração","17:55","Reels (corte)","FALTA: Vídeo 5 · O mapa das 50 perguntas (corte 4/4)","Só Gabi","","FALTA produzir"],["20/12","domingo","Conexão","09:00","Post fundo branco","Como passar pelas festas sem estourar o orçamento e sem brigar com ninguém","Gabi + convite @leidaabundancia","Com a Lua em Touro, o domingo pede casa, comida boa e conforto.\n\nPrepare as festas sem perfeccionismo: a ceia não precisa ser de revista e o presente não precisa ser caro.\n\nDefina quanto você pode gastar até o Ano Novo e anote.\n\nIsso evita a ressaca financeira de janeiro e muita discussão em casa.\n\nGuarde energia, porque a próxima semana é a mais emotiva do mês.\n\nVocê já tem o seu limite de gastos?\n\nMe conta aqui.\n\n#astrologia #signos #horoscopo #prosperidade #amor","Agendado (Windsor)"],["20/12","domingo","Conexão","11:55","Reels (corte)","FALTA: Vídeo 6 · Autotratamento (corte 1/4)","Só Gabi","","FALTA produzir"],["20/12","domingo","Conexão","13:00","Carrossel de humor","Carrossel · Querida","Só Gabi","Limite também é cuidado com você.\n\nArrasta até o fim e me conta qual dessas você já respondeu assim.\n\n#astrologia #humor #espiritualidade #signos #universo","Agendado (Windsor)"],["20/12","domingo","Conexão","17:55","Reels (corte)","FALTA: Vídeo 6 · Autotratamento (corte 2/4)","Só Gabi","","FALTA produzir"],["21/12","segunda","Autoridade","09:00","Post fundo creme","O Sol entra em Capricórnio e a sua vida financeira começa a ser construída","Gabi + convite @leidaabundancia","Às 17h50 o Sol entra em Capricórnio e acontece o solstício de verão, o dia mais longo do ano aqui no Sul.\n\nCapricórnio é o signo da construção, da carreira e do dinheiro que se faz com constância.\n\nAnote três conquistas do ano, no amor e no trabalho, e agradeça cada uma.\n\nDepois escreva o que você quer construir no próximo ciclo.\n\nQuem enxerga o caminho chega mais longe.\n\nComente o seu signo que eu te conto o que a temporada de Capricórnio traz para você.\n\n#astrologia #signos #horoscopo #prosperidade #amor","Agendado (Windsor)"],["21/12","segunda","Autoridade","11:55","Reels (corte)","FALTA: Vídeo 6 · Autotratamento (corte 3/4)","Só Gabi","","FALTA produzir"],["21/12","segunda","Autoridade","13:00","Post estático de humor","Estático · Sinais do universo 04 · Pedi clareza ao universo","Só Gabi","Às vezes a resposta chega forte demais.\n\nMas chega.\n\nO que ficou claro pra você este ano?\n\n#astrologia #humor #espiritualidade #signos #universo","Agendado (Windsor)"],["21/12","segunda","Autoridade","17:55","Reels (corte)","FALTA: Vídeo 6 · Autotratamento (corte 4/4)","Só Gabi","","FALTA produzir"],["21/12","segunda","Autoridade","19:00","Reel de frase","Reel 04 · Você não mudou de repente. Você só parou de ir contra a sua essência.","Só Gabi","Quando dizem que você mudou, muitas vezes você só parou de se diminuir para caber no que esperavam de você.\n\nEnvie para quem precisa ler isso hoje.\n\n#frases #reflexao #autoconhecimento #espiritualidade #energia","Agendar no Business Suite"],["22/12","terça","Conexão","09:00","Post fundo branco","Por que as emoções à flor da pele mexem com a sua carteira","Gabi + convite @leidaabundancia","A Lua está em Gêmeos e cresce rumo à Cheia.\n\nAs emoções sobem, e com elas a vontade de compensar o cansaço comprando ou de descontar em quem está perto.\n\nDiminua a lista de tarefas e aumente as pausas.\n\nAntes de comprar mais um presente, pergunte: é para agradar ou para me sentir suficiente?\n\nNo amor, fale com calma.\n\nBeba água e durma bem.\n\nVocê também sente o fim de ano mais pesado?\n\nMe conta aqui.\n\n#astrologia #signos #horoscopo #prosperidade #amor","Agendado (Windsor)"],["22/12","terça","Conexão","11:55","Reels (corte)","FALTA: Vídeo 7 · Amor (corte 1/6)","Só Gabi","","FALTA produzir"],["22/12","terça","Conexão","13:00","Carrossel de humor","Carrossel · Burocracia espiritual","Só Gabi","Despertar dá trabalho, e ninguém avisa que vem sem férias.\n\nMarca aqui quem também está nesse plantão.\n\n#astrologia #humor #espiritualidade #signos #universo","Agendado (Windsor)"],["22/12","terça","Conexão","17:55","Reels (corte)","FALTA: Vídeo 7 · Amor (corte 2/6)","Só Gabi","","FALTA produzir"],["23/12","quarta","Venda","09:00","Post com foto da Gabi","Página 9 · Lua Cheia em Câncer","Só Gabi","Medo de faltar, orgulho de nunca pedir nada, briga por causa das contas.\n\nMuito do que a gente sente pelo dinheiro veio de casa, e a Lua Cheia em Câncer ilumina essa herança.\n\nQual frase sobre dinheiro mais se repetia na sua casa?\n\nComente seu signo e receba o recado completo.","Agendado (Windsor)"],["23/12","quarta","Venda","11:55","Reels (corte)","FALTA: Vídeo 7 · Amor (corte 3/6)","Só Gabi","","FALTA produzir"],["23/12","quarta","Venda","17:55","Reels (corte)","FALTA: Vídeo 7 · Amor (corte 4/6)","Só Gabi","","FALTA produzir"],["24/12","quinta","Autoridade · astrologia + radiestesia","09:00","Post fundo creme","Um gesto simples para honrar quem veio antes de você","Gabi + convite @leidaabundancia","A véspera de Natal chega com a Lua em Câncer, e a família fica no centro de tudo.\n\nSe fizer sentido para você, deixe uma vela, uma flor ou uma foto para quem partiu.\n\nAntes da ceia, olhe para cada pessoa à mesa e agradeça o que ela trouxe para a sua vida, mesmo as mais difíceis.\n\nQuem honra a própria história caminha mais leve no amor e no dinheiro.\n\nUm Natal de paz para você e para os seus.\n\nQuem você vai lembrar?\n\n#astrologia #signos #horoscopo #prosperidade #amor","Agendado (Windsor)"],["24/12","quinta","Autoridade · astrologia + radiestesia","11:55","Reels (corte)","FALTA: Vídeo 7 · Amor (corte 5/6)","Só Gabi","","FALTA produzir"],["24/12","quinta","Autoridade · astrologia + radiestesia","13:00","Post estático de humor","Estático · Sinais do universo 05 · Tudo acontece por um motivo","Só Gabi","Confiar no processo não impede de pedir o relatório completo.\n\nComenta 😅 se você também está esperando explicação.\n\n#astrologia #humor #espiritualidade #signos #universo","Agendado (Windsor)"],["24/12","quinta","Autoridade · astrologia + radiestesia","17:55","Reels (corte)","FALTA: Vídeo 7 · Amor (corte 6/6)","Só Gabi","","FALTA produzir"],["25/12","sexta","Venda","09:00","Post fundo branco","Receba o que cada pessoa consegue dar","Gabi + convite @leidaabundancia","Feliz Natal!\n\nMercúrio entra em Capricórnio e a cabeça já começa a organizar contas e planos.\n\nDeixe isso para depois.\n\nVale ver as pessoas como elas são e receber o que cada uma consegue dar, no afeto e no presente.\n\nQuem espera demais se frustra.\n\nQuem recebe de coração aberto se alimenta.\n\nCuidado com o exagero na comida e na bebida.\n\nMe conta: qual foi o melhor presente que você recebeu neste ano e que não se compra?\n\n#astrologia #signos #horoscopo #prosperidade #amor","Agendado (Windsor)"],["25/12","sexta","Venda","11:55","Reels (corte)","FALTA: Vídeo 8 · Dinheiro (corte 1/4)","Só Gabi","","FALTA produzir"],["25/12","sexta","Venda","13:00","Post com foto da Gabi","Natal · foto da Gabi (ela mesma posta)","Só Gabi","","A Gabi posta"],["25/12","sexta","Venda","17:55","Reels (corte)","FALTA: Vídeo 8 · Dinheiro (corte 2/4)","Só Gabi","","FALTA produzir"],["25/12","sexta","Venda","19:00","Reel de frase","Reel 11 · Algumas pessoas chegam como lição. Outras ficam como presente. E algumas só passam para te lembrar de quem você é.","Só Gabi","Lição, presente ou lembrete.\n\nPense em alguém que passou pela sua vida: o que essa pessoa veio te mostrar?\n\nConta aqui, se quiser.\n\n#frases #reflexao #autoconhecimento #espiritualidade #energia","Agendar no Business Suite"],["26/12","sábado","Atração","09:00","Post fundo creme","Não tome nenhuma decisão de dinheiro ou de relacionamento sob este céu","Gabi + convite @leidaabundancia","Mercúrio faz tensão com Netuno, e as palavras ficam embaralhadas.\n\nÉ o céu típico do mal-entendido no grupo da família, da mensagem lida do jeito errado e da compra feita no impulso da liquidação.\n\nEvite decisões e conversas difíceis.\n\nSe algo soar estranho, pergunte antes de concluir.\n\nNo dia seguinte o céu clareia.\n\nComente o seu signo e veja como atravessar esse momento sem estrago.\n\n#astrologia #signos #horoscopo #prosperidade #amor","Agendado (Windsor)"],["26/12","sábado","Atração","11:55","Reels (corte)","FALTA: Vídeo 8 · Dinheiro (corte 3/4)","Só Gabi","","FALTA produzir"],["26/12","sábado","Atração","13:00","Post estático de humor","Estático · Karma e ex 04 · Eu entendo suas feridas","Só Gabi","Ter compaixão não significa se colocar no lugar de quem machuca.\n\nSalva este post para lembrar.\n\n#astrologia #humor #espiritualidade #signos #universo","Agendado (Windsor)"],["26/12","sábado","Atração","17:55","Reels (corte)","FALTA: Vídeo 8 · Dinheiro (corte 4/4)","Só Gabi","","FALTA produzir"],["27/12","domingo","Conexão","09:00","Post fundo branco","O cansaço tem explicação, e ele afeta até o seu bolso","Gabi + convite @leidaabundancia","Foi uma semana intensa: Lua Cheia, Natal, família, saudade.\n\nO corpo pede descanso.\n\nChoro fácil e cansaço fazem parte e não são sinal de fraqueza.\n\nQuando a gente está exausta, decide mal: aceita o que não quer no amor e gasta para se consolar.\n\nÀ noite a Lua entra em Virgem e ajuda a colocar a casa e as contas em ordem.\n\nComo você está se sentindo depois do Natal?\n\nMe conta aqui.\n\n#astrologia #signos #horoscopo #prosperidade #amor","Agendado (Windsor)"],["27/12","domingo","Conexão","11:55","Reels (corte)","FALTA: Vídeo 9 · Karma e ciclos (corte 1/4)","Só Gabi","","FALTA produzir"],["27/12","domingo","Conexão","13:00","Carrossel de humor","Carrossel · Virada 2027","Só Gabi","Alguém mais quer ler as letras miúdas antes de assinar o novo ano?\n\nMarca aqui quem vai revisar o contrato de 2027 com você.\n\n#astrologia #humor #espiritualidade #signos #universo","Agendado (Windsor)"],["27/12","domingo","Conexão","17:55","Reels (corte)","FALTA: Vídeo 9 · Karma e ciclos (corte 2/4)","Só Gabi","","FALTA produzir"],["28/12","segunda","Autoridade","09:00","Post fundo creme","Faça o balanço do amor e do dinheiro antes de começar um novo ciclo","Gabi + convite @leidaabundancia","Começa a última semana do ano, e a Lua em Virgem pede um olhar honesto.\n\nPegue um papel e responda: quanto entrou, quanto saiu, o que você aprendeu sobre dinheiro?\n\nE no amor, o que você viveu, o que soltou, o que quer levar?\n\nFaça isso com gratidão ao ano do jeito que ele foi, sem se julgar.\n\nO balanço é o mapa para o próximo passo.\n\nComente o seu signo que eu te conto qual lição este ciclo deixou para você.\n\n#astrologia #signos #horoscopo #prosperidade #amor","Agendado (Windsor)"],["28/12","segunda","Autoridade","11:55","Reels (corte)","FALTA: Vídeo 9 · Karma e ciclos (corte 3/4)","Só Gabi","","FALTA produzir"],["28/12","segunda","Autoridade","13:00","Reel de frase","Reel 15 · Nem toda porta fechada é rejeição. Às vezes é proteção.","Só Gabi","Uma porta que fecha pode estar te protegendo do que você ainda não consegue ver.\n\nSalve para lembrar no dia em que algo não sair como você queria.\n\n#frases #reflexao #autoconhecimento #espiritualidade #energia","Agendar no Business Suite"],["28/12","segunda","Autoridade","17:55","Reels (corte)","FALTA: Vídeo 9 · Karma e ciclos (corte 4/4)","Só Gabi","","FALTA produzir"],["29/12","terça","Conexão","09:00","Post fundo branco","A cobrança silenciosa que trava o seu dinheiro","Gabi + convite @leidaabundancia","O Sol faz tensão com Saturno, e aparece aquela cobrança de fim de ano: \"não fiz o bastante\", \"devia estar mais longe\".\n\nPode vir até dor de cabeça.\n\nCuidado com promessas de Ano Novo exageradas, que viram culpa em fevereiro.\n\nPrometa menos e cumpra mais.\n\nNo amor, não cobre do outro o que você não falou.\n\nEscreva numa folha três dores que você quer deixar para trás.\n\nQual é a cobrança que mais pesa em você?\n\n#astrologia #signos #horoscopo #prosperidade #amor","Agendado (Windsor)"],["29/12","terça","Conexão","11:55","Reels (corte)","FALTA: Vídeo 10 · Meditação (corte 1/6)","Só Gabi","","FALTA produzir"],["29/12","terça","Conexão","13:00","Carrossel de humor","Carrossel · Intuição","Só Gabi","Ela avisa cedo.\n\nA gente é que demora pra ouvir.\n\nQual aviso você só escutou agora, no fim do ano?\n\n#astrologia #humor #espiritualidade #signos #universo","Agendado (Windsor)"],["29/12","terça","Conexão","17:55","Reels (corte)","FALTA: Vídeo 10 · Meditação (corte 2/6)","Só Gabi","","FALTA produzir"],["30/12","quarta","Venda","09:00","Post com foto da Gabi","Página 10 · Solte isso","Só Gabi","Ninguém atravessa uma porta carregando todas as malas do mundo.\n\nA Lua Minguante em Libra é o convite para deixar ir o que pesou: uma mágoa, uma conta mal resolvida, uma relação que já acabou.\n\nO que você vai deixar para trás?\n\nComente seu signo e receba o recado completo.","Agendado (Windsor)"],["30/12","quarta","Venda","11:55","Reels (corte)","FALTA: Vídeo 10 · Meditação (corte 3/6)","Só Gabi","","FALTA produzir"],["30/12","quarta","Venda","17:55","Reels (corte)","FALTA: Vídeo 10 · Meditação (corte 4/6)","Só Gabi","","FALTA produzir"],["31/12","quinta","Autoridade · astrologia + radiestesia","09:00","Post com foto da Gabi","Página 11 · O ritual de amor e dinheiro","Só Gabi","Sol e Mercúrio em harmonia com Marte devolvem a força, e a Lua em Libra pede paz e equilíbrio.\n\nPreparei um ritual simples para a virada, com intenção no amor e no dinheiro.\n\nComente seu signo que eu te envio o ritual completo no direct.","FALTA produzir"],["31/12","quinta","Autoridade · astrologia + radiestesia","11:55","Reels (corte)","FALTA: Vídeo 10 · Meditação (corte 5/6)","Só Gabi","","FALTA produzir"],["31/12","quinta","Autoridade · astrologia + radiestesia","17:55","Reels (corte)","FALTA: Vídeo 10 · Meditação (corte 6/6)","Só Gabi","","FALTA produzir"]]</script>
+</div>
+<div class="block"><h2>Sistemas de comunicação</h2><p class="lead">Os canais que levam a pessoa do primeiro contato até a compra.</p><div class="grid g3" id="canais"></div>
+<div class="flow" style="margin-top:16px"><span>Conteúdo gratuito</span><i>→</i><span>Cadastro ou grupo do signo</span><i>→</i><span>Leitura de entrada</span><i>→</i><span>Roda (recorrência)</span></div></div>
+<div class="block"><h2>Blog: posts e palavras-chave</h2><p class="lead"><a href="https://gabirivetti.com.br/artigos">gabirivetti.com.br/artigos</a> tem 528 artigos (03/12/2026), nas categorias Astrologia, Eventos astrológicos e Eclipses, com filtro por signo.</p>
+<div class="grid g2">
+ <div class="card"><h3>Palavras-chave que mais aparecem</h3><div class="flow" id="kw"></div><p class="note">Contagem feita nos títulos dos 528 artigos. Amor e dinheiro aparecem juntos na maior parte deles.</p></div>
+ <div class="card"><h3>Fórmulas de título</h3><ul style="padding-left:20px;margin:0"><li>"[Signo], onde está a sua sorte em [mês] de [ano]" (12 por mês)</li><li>"[Signo], o ciclo kármico que se encerra no seu amor e no seu dinheiro"</li><li>"Os 4 signos que sentem [tema] no amor ou no dinheiro"</li><li>"A [tema] financeira que todos os signos sentem"</li><li>"O que você precisa [ação] para o amor e o dinheiro [resultado]"</li></ul></div>
+</div>
+<div class="card b" style="margin-top:16px"><h3>Estrutura de cada artigo</h3><ol class="steps"><li>Abertura com o que acontece no céu, em linguagem simples.</li><li>Explicação do aspecto (ex.: "trígono é quando dois planetas conversam bem").</li><li>Blocos "No amor" e "No dinheiro".</li><li>Chamada para um produto no meio do texto (ex.: Leitura do Amor, 20 respostas).</li><li>"O recado para cada signo": afirmação, conselho, cuidado e ritual.</li><li>Final com cadastro gratuito e grupo de WhatsApp do signo.</li></ol><p class="note">Rotina sugerida: um artigo por evento do céu e 12 artigos mensais de signo. Link do produto sempre com <code>src=blog_[assunto]</code>.</p></div></div>
+<div class="grid g2 block">
+ <div class="card"><h3>Reprogramação Mental Diária</h3><p>Abertura: "Olá, eu sou a Gabi Rivetti. E esse é o nosso momento de reprogramação mental diária, para atravessar com mais consciência, equilíbrio e leveza os tempos de transição planetária."</p><p class="note">Título, mini descrição e roteiro de até 3 minutos. Pausas depois das afirmações. Linguagem inclusiva.</p></div>
+ <div class="card"><h3>Prosperidade 88</h3><p>Oito portais de 11 dias. Cada um abre com meditação de 8 a 12 minutos e PDF prático, depois dez áudios de 3 a 4 minutos (máximo 5).</p><p class="note">Título e mini descrição por dia, com continuidade entre os portais.</p></div>
+</div>
+</section>
+
+<section class="view" id="trafego">
+<h2>Tráfego pago</h2>
+<p class="lead">Área do Jader: growth, tráfego, criativos, edição de vídeo, funis, Hotmart e mensuração.</p>
+<div class="card"><h3>Campanhas e resultados</h3><p class="note">Registro rápido do que está no ar. Ex.: "Black Friday LR 2027, Meta Ads, CPA R$ 38".</p>
+<form class="add" data-list="trafego"><input id="in-trafego" placeholder="Campanha, canal e resultado" aria-label="Nova campanha" required><button>Registrar</button></form>
+<ul class="items" id="ls-trafego"></ul><p class="status" id="st-trafego"></p></div>
+<div class="grid g2 block">
+ <div class="card b"><h3>Indicadores que vamos acompanhar</h3><p>Investimento, CPA, conversão, faturamento por campanha, recompra e retenção.</p><p class="note">Só usar com fonte e período definidos, para todo mundo comparar a mesma coisa.</p></div>
+ <div class="card"><h3>Criativos</h3><p>Pasta de criativos aprovados e em teste: link a cadastrar pelo Jader.</p></div>
+</div>
+</section>
+
+<section class="view" id="ferramentas">
+<h2>Ferramentas, sites e acessos</h2>
+<p class="lead">Cada ferramenta deve ter dono, administrador, quem usa, verificação em duas etapas e como recuperar o acesso.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Ferramenta</th><th>Para que serve</th></tr></thead><tbody id="tools"></tbody></table></div>
+<div class="alert">Quando alguém sair da equipe, retirar os acessos no mesmo dia. Financeiro e dados de clientes ficam restritos.</div>
+</section>
+
+<section class="view" id="onboarding">
+<h2>Chegou agora? Comece aqui</h2>
+<p class="lead">Cada pessoa chega por uma porta diferente. Escolha a sua.</p>
+<div class="grid g4 block" id="onb-portas"></div>
+
+<div class="onbsec" id="onb-roda">
+<h2>🌀 Bem-vinda à Roda da Gabi</h2>
+<p class="lead">Para quem acabou de assinar. Este é o texto base da boas-vindas: pode ir no grupo, no e-mail ou no PDF de acesso.</p>
+<div class="quote"><p>Que alegria ter você aqui! A Roda é o seu espaço de prática diária: leve, constante e feita para a vida real. Você não precisa dar conta de tudo. Cinco minutos por dia já fazem diferença. Comece pelo que te chamar hoje e volte amanhã.</p></div>
+<div class="grid g2 block">
+ <div class="card"><h3>Seus primeiros 7 dias</h3><ol style="padding-left:20px;margin:0"><li><b>Dia 1:</b> entre na plataforma e no grupo de WhatsApp da Roda. Siga o <a href="https://instagram.com/portaldaroda">@portaldaroda</a>.</li><li><b>Dia 2:</b> faça o quiz "descubra por onde começar" (6 perguntas).</li><li><b>Dia 3:</b> experimente uma ferramenta: Oráculo, Pausa ou Minuto Meditativo.</li><li><b>Dia 4:</b> ouça um estudo ou uma meditação guiada.</li><li><b>Dia 5:</b> veja no calendário o próximo encontro ao vivo e reserve o horário.</li><li><b>Dia 6:</b> participe de um ritual coletivo, ao vivo ou gravado.</li><li><b>Dia 7:</b> leia seu Relatório Energético do mês e escolha uma prática para a semana.</li></ol></div>
+ <div class="card b"><h3>O que você tem na Roda</h3><ul style="padding-left:20px;margin:0"><li><b>Ferramentas:</b> Oráculo, Planner, Pausa, Gratidão, Ressignificação, Minuto Meditativo, cristais e água solarizada.</li><li><b>Estudos:</b> meditações, frequências em Hz, mantras, aulas, banhos energéticos, animais de poder.</li><li><b>Encontros ao vivo toda semana</b>, Clube de Leitura e Cartas da Semana.</li><li><b>Rituais coletivos</b>, Reiki, Reiki Emergencial (também para o pet), Apometria e Calma Interior.</li><li><b>Relatório Energético todo mês</b>, feito para você.</li></ul></div>
+</div>
+<div class="grid g3 block">
+ <div class="card"><h3>Quem caminha com você</h3><p style="margin:0">A Gabi e as tutoras Adriana, Karen e Naty. Os encontros da semana são conduzidos por Naty, Gabi, Déh, Drica e Karen.</p></div>
+ <div class="card"><h3>Dúvidas</h3><p style="margin:0"><b>Sobre a Roda e as práticas:</b> Ângela.<br><b>Pagamento ou assinatura:</b> Carol Lucena, sempre pela Hotmart. Nunca pedimos os dados do seu cartão.</p></div>
+ <div class="card"><h3>Combinados</h3><p style="margin:0">Garantia de 7 dias. Cancela quando quiser, sem multa: o acesso vai até o fim do ciclo pago. A Roda não substitui acompanhamento médico ou psicológico.</p></div>
+</div>
+<p class="note">Para a equipe: confirmar o link do grupo de WhatsApp, o link da plataforma e o dia de cada encontro antes de usar este texto.</p>
+</div>
+
+<div class="onbsec" id="onb-equipe">
+<h2>🤝 Chegou para trabalhar com a gente</h2>
+<p class="lead">Para qualquer pessoa nova na equipe, de qualquer área. Depois deste caminho, cada área tem o seu passo a passo na aba Processos.</p>
+<div class="grid g3" id="onb-eq"></div>
+<div class="grid g2 block">
+ <div class="card"><h3>Regras que valem para todo mundo</h3><ul style="padding-left:20px;margin:0"><li>Os dados das clientes são sigilosos. Nunca misturar, nunca compartilhar fora do canal combinado.</li><li>Nunca pedir dados do cartão. Pagamento é com a Carol Lucena, pela Hotmart.</li><li>Não prometer cura, resultado garantido ou certeza sobre o futuro ou sobre outras pessoas.</li><li>Usar só os links oficiais da aba Produtos.</li><li>Falar no tom da Gabi: perto, acolhedor, simples, sem medo e sem culpa.</li><li>Senhas não ficam no painel nem no Trello. Cada pessoa tem o seu acesso.</li></ul></div>
+ <div class="card b"><h3>A quem pedir ajuda</h3><ul style="padding-left:20px;margin:0"><li><b>Produtos e entrega:</b> Ângela.</li><li><b>Pagamentos, notas e comprovantes:</b> Carol Lucena.</li><li><b>Conteúdo, marca e textos:</b> Déborah.</li><li><b>Tráfego, Hotmart e ferramentas:</b> Jader.</li><li><b>Vendas:</b> Rosane (Instagram) e Beth (WhatsApp).</li><li><b>Decisões, exceções e descontos:</b> um sócio.</li></ul><p class="note">Quem é quem com mais detalhe: aba <a href="#equipe">Equipe</a>.</p></div>
+</div>
+</div>
+
+<div class="onbsec" id="onb-parceiro">
+<h2>🌿 Quer conhecer a casa como parceiro</h2>
+<p class="lead">Para terapeutas, marcas, afiliados, imprensa e convidados que querem entender quem somos antes de uma parceria.</p>
+<div class="grid g2">
+ <div class="card"><h3>Quem somos, em poucas linhas</h3><p>O Brasil Holístico nasceu em 2017 com a Gabi Rivetti. A casa junta espiritualidade, autoconhecimento e cuidado energético com uma linguagem simples, para a vida real. Hoje reúne leituras radiestésicas, mapas, tratamentos, cursos e a comunidade Roda da Gabi.</p><p class="note">História completa e marcas: aba <a href="#quem-somos">Quem somos</a>.</p></div>
+ <div class="card"><h3>O que importa para nós numa parceria</h3><ul style="padding-left:20px;margin:0"><li>Respeito ao tom da Gabi e ao público.</li><li>Nada de promessa de cura ou resultado garantido.</li><li>Uso da marca e da imagem da Gabi só com aprovação.</li><li>Combinados por escrito: o que cada lado entrega, prazo e valores.</li></ul></div>
+</div>
+<div class="grid g3 block" id="onb-parc"></div>
+<div class="block card b"><h3>Como seguir</h3><div class="flow"><span>1. Primeiro contato</span><i>→</i><span>2. Conversa com um sócio</span><i>→</i><span>3. Proposta por escrito</span><i>→</i><span>4. Aprovação da Gabi</span><i>→</i><span>5. Combinado assinado</span></div><p class="note">Proposta: quem recebe o primeiro contato, os modelos de parceria e as condições ainda precisam ser definidos pelos sócios.</p></div>
+</div>
+
+<div class="onbsec" id="onb-fin">
+<h2>🧾 Onboarding financeiro</h2>
+<p class="lead">Caminho para quem assume o administrativo e o financeiro, como na troca desta semana.</p>
+<div class="grid g3" id="onb"></div>
+<div class="grid g2 block">
+ <div class="card"><h3>Rotina</h3><ul style="padding-left:20px;margin:0"><li><b>A cada 1 ou 2 dias:</b> Hotmart, saldo, saques e pendências.</li><li><b>Semanal:</b> conciliação, vendas e fila de pedidos.</li><li><b>Quinzenal:</b> fechamentos variáveis.</li><li><b>Mensal:</b> pagamentos fixos, impostos, contabilidade e relatório aos sócios.</li><li><b>Trimestral:</b> guia trimestral e revisão.</li></ul></div>
+ <div class="card b"><h3>Quando você está pronta</h3><p>Acha documentos, conhece os produtos, cumpre prazos, confere sem duplicar, prepara pagamentos com comprovante, reconhece exceções e mantém o painel em dia.</p><p class="note">Ter autonomia não significa poder movimentar dinheiro sem aprovação.</p></div>
+</div>
+</div>
+<div class="block"><h2>Todas as pendências</h2><div class="scroll"><table class="stack"><thead><tr><th>Prioridade</th><th>O que validar</th></tr></thead><tbody id="pend"></tbody></table></div></div>
+</section>
+</main>
+<footer>Projeto criado e executado por Bali Sunflowers by Déh Ponce, em dezembro de 2026. Itens "a validar" ainda não foram confirmados pela direção.</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TABS=[['inicio','Início'],['onboarding','Onboarding'],['quem-somos','Quem somos'],['projetos','Projetos'],['produtos','Produtos'],['processos','Processos'],['financeiro','Finanças'],['faturamento','Faturamento mensal'],['ideias','Banco de ideias'],['equipe','Equipe'],['producao','Produção'],['atendimento','Atendimento'],['estrategia','Estratégia'],['roda','Roda da Gabi'],['conteudo','Conteúdo'],['trafego','Tráfego'],['ferramentas','Ferramentas']];
+$('#tabs').innerHTML=TABS.map(([id,t])=>`<a href="#${id}" data-id="${id}">${t}</a>`).join('');
+const route=()=>{const h=location.hash.slice(1);const id=TABS.some(t=>t[0]===h)?h:'inicio';
+ document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===id));
+ document.querySelectorAll('#tabs a').forEach(a=>{if(a.dataset.id===id){a.setAttribute('aria-current','page');a.scrollIntoView({block:'nearest',inline:'nearest'})}else a.removeAttribute('aria-current')});
+ if(id==='inicio')draw();};
+addEventListener('hashchange',()=>{route();scrollTo(0,0)});
+
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const MARCOS=[
+ {d:1,t:'Equipe fixa e fechamentos',s:'Adriana, Karen, Beth, Naty, Rosane (fixo) e variáveis de Ângela, Rosane, Cleber e Carol'},
+ {d:5,t:'Documentos para a contabilidade',s:'Notas, notas de ferramentas e extratos no Drive da Foguete'},
+ {d:10,t:'Honorário contábil',s:'R$ 1.621,00'},
+ {d:15,t:'Fechamentos variáveis',s:'Ângela, Rosane, Cleber e Carol'},
+ {d:20,t:'Imposto sobre pró-labore',s:'Estimativa R$ 1.507,53, confirmar guia'},
+ {d:25,t:'Impostos mensais',s:'Dois boletos, variam com o faturamento'},
+ {d:30,t:'Imposto trimestral',s:'Jan, abr, jul e out. Próximo previsto 30/01/2027',q:true}];
+const now=new Date();const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const dim=(y,m)=>new Date(y,m+1,0).getDate();
+const next=[];
+for(let k=0;k<3;k++){const y=today.getFullYear(),m=today.getMonth()+k,ref=new Date(y,m,1);
+ for(const o of MARCOS){if(o.q&&ref.getMonth()%3!==0)continue;const dt=new Date(ref.getFullYear(),ref.getMonth(),Math.min(o.d,dim(ref.getFullYear(),ref.getMonth())));if(dt>=today)next.push({...o,dt})}}
+next.sort((a,b)=>a.dt-b.dt);
+$('#due').innerHTML=next.slice(0,5).map(o=>{const diff=Math.round((o.dt-today)/864e5);const lbl=diff===0?'hoje':diff===1?'amanhã':`em ${diff} dias`;
+ return `<li><b>${o.dt.toLocaleDateString('pt-BR',{day:'2-digit',month:'short'}).replace('.','')}</b><span>${o.t} <span class="tag${diff<=3?' w':''}">${lbl}</span></span><em>${o.s}</em></li>`}).join('');
+
+const s=$('#ring');
+function draw(){const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;const n=dim(today.getFullYear(),today.getMonth());
+ const cx=W/2,cy=H/2,R=Math.min(W,H)/2-46;const ang=d=>(d-1)/n*2*Math.PI-Math.PI/2;
+ let g=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="var(--line)" stroke-width="14"/>`;
+ const td=today.getDate();
+ g+=`<path d="M${cx} ${cy-R} A${R} ${R} 0 ${(td-1)/n>.5?1:0} 1 ${cx+R*Math.cos(ang(td))} ${cy+R*Math.sin(ang(td))}" fill="none" stroke="var(--lil)" stroke-width="14" stroke-linecap="round"/>`;
+ for(let d=1;d<=n;d++){const a=ang(d);g+=`<line x1="${cx+(R-12)*Math.cos(a)}" y1="${cy+(R-12)*Math.sin(a)}" x2="${cx+(R-18)*Math.cos(a)}" y2="${cy+(R-18)*Math.sin(a)}" stroke="var(--mut)" stroke-width="1"/>`}
+ for(const o of MARCOS){if(o.q&&today.getMonth()%3!==0)continue;const d=Math.min(o.d,n),a=ang(d),x=cx+R*Math.cos(a),y=cy+R*Math.sin(a),lx=cx+(R+26)*Math.cos(a),ly=cy+(R+26)*Math.sin(a);
+  const past=d<td;g+=`<circle cx="${x}" cy="${y}" r="9" fill="${past?'var(--ice)':'var(--deep)'}" stroke="var(--deep)" stroke-width="2"/><text x="${lx}" y="${ly+5}" text-anchor="middle" font-size="14" font-weight="700" fill="var(--deep)">${d}</text>`}
+ const a=ang(td);g+=`<circle cx="${cx+R*Math.cos(a)}" cy="${cy+R*Math.sin(a)}" r="13" fill="var(--bg)" stroke="var(--lil)" stroke-width="4"/>`;
+ const nx=next[0];
+ g+=`<text x="${cx}" y="${cy-28}" text-anchor="middle" font-size="14" fill="var(--mut)">${today.toLocaleDateString('pt-BR',{month:'long',year:'numeric'})}</text>`;
+ g+=`<text x="${cx}" y="${cy+14}" text-anchor="middle" font-size="${Math.min(52,R/2.4)}" font-family="Marcellus,serif" fill="var(--ink)">dia ${td}</text>`;
+ if(nx&&R>90)g+=`<text x="${cx}" y="${cy+42}" text-anchor="middle" font-size="14" fill="var(--deep)">próximo: dia ${nx.dt.getDate()}</text>`;
+ s.innerHTML=g;}
+const ro=new ResizeObserver(draw);ro.observe(s);
+
+const PEND=[['Alta','Falta a landing page da Leitura 2027 (radiestésica) e do Mapa Astrológico 2027, para a Beth e a Rosane mandarem às clientes.'],['Alta','Mapa Astrológico 2027: o valor passou para R$ 197, mas a oferta na Hotmart ainda está em R$ 147. Corrigir a oferta (checkout V107768589V).'],['Alta','Bárbara: falta passar os acessos, a pasta do Drive com os comprovantes e o sistema de trabalho. Marcar reunião com a Carol para as explicações.'],['Alta','Blog: trocar o botão "Roda da Gabi" para o checkout novo da assinatura e tirar do ar o checkout antigo (1 mês), que ainda fala do desafio de março. Responsável: Jader.'],['Alta','Instagram da Roda é @portaldaroda: corrigir nos sites, que hoje mostram @gabirivetti (Roda) e @gabirivettii (blog).'],['Alta','Roda: cadastrar o link do checkout anual (12x R$ 75) e conferir na Hotmart se as ofertas da ZenBlack e de membro antigo (R$ 60 / R$ 55) foram ajustadas depois de 30/11.'],['Alta','Ata assinada com o valor do pró-labore, como pede o contrato social.'],['Alta','Tratamento dos pagamentos sem nota fiscal com a Contabilidade Foguete.'],['Alta','Aprovadores, contas de pagamento e limites de valor.'],['Alta','Guias oficiais, datas em feriados e regra de competência.'],['Alta','Links do painel, Drive contábil, bancos e acessos, sem senhas.'],['Alta','Preços que faltam no catálogo e páginas de vendas não cadastradas.'],['Média','Funções não mapeadas, contratos da equipe e cálculo dos fechamentos variáveis.'],['Média','Data e formato do relatório aos sócios; plano de contas.'],['Média','Prompts mestres completos e templates de cada produto.'],['Média','Quais marcas são da empresa e quais são pessoais da Gabi.']];
+$('#pend-alta').innerHTML=PEND.filter(p=>p[0]==='Alta').map(p=>`<div class="card"><span class="tag w">Alta</span><p style="margin:8px 0 0">${p[1]}</p></div>`).join('');
+$('#pend').innerHTML=PEND.map(p=>`<tr><td><span class="tag${p[0]==='Alta'?' w':''}">${p[0]}</span></td><td>${p[1]}</td></tr>`).join('');
+
+const MARCAS=[['Gabi Rivetti','Marca pessoal: autoridade, conteúdo, leituras, cursos e métodos.','Ativa'],['Universo Portugal Holístico','Identidade histórica; o Portugal Holístico foi o projeto inicial.','Histórica'],['Brasil Holístico','Marca institucional e projeto de portal de terapeutas.','Em desenvolvimento'],['Roda da Gabi / Portal da Roda','Comunidade de assinatura, prática e retenção.','Ativa'],['Selunarya','Mesa radiônica e método próprio. A formação ainda é projeto, a validar.','Em projeto'],['Modo Zen','Expansão em bem-estar.','A validar'],['ZenZen','Unidade distinta do Modo Zen.','A validar'],['Editora','Linha futura de livros.','A validar'],['Astrolistix','Ferramenta digital de astrologia. Validado.','Pré-lançamento'],['As Cósmicas, Astral Darlings, Tarô Me Conta','Projetos editoriais e de conteúdo.','A validar']];
+$('#marcas').innerHTML=MARCAS.map(m=>`<tr><td><b>${m[0]}</b></td><td>${m[1]}</td><td><span class="tag${m[2]==='A validar'?' w':''}">${m[2]}</span></td></tr>`).join('');
+
+const PESSOAS=[['Gabi','Direção','Fundadora e CEO: estratégia, métodos, conteúdo autoral e decisões de produto.'],['Jader','Growth','Tráfego, criativos, vídeos, funis, Hotmart, operações técnicas e mensuração. Envia as notas das ferramentas.'],['Déborah (Déh Ponce)','Comunicação','Branding, posicionamento, social media, editorial, artigos, copy, roteiros e cursos.'],['Carol Lucena','Financeiro','Pagamentos, comprovantes e contabilidade, junto com a Foguete e os sócios. Qualquer problema de pagamento de produto ou da assinatura da Roda é com ela.'],['Ângela','Produtos e suporte','Recebe os dados das clientes (o contato dela vem no PDF da compra), produz, revisa e entrega mapas e leituras, faz o pós-entrega e tira dúvidas da Roda e dos produtos. Fechamento quinzenal.'],['Rosane','Comercial','Vendas pelo Instagram.'],['Beth','Comercial','Vendas pelo WhatsApp.'],['Adriana, Karen e Naty','Roda da Gabi','Tutoras da comunidade.'],['Cleber','A mapear','Fechamento quinzenal; funções a descrever.'],['Contabilidade Foguete','Externa','Recebe documentos e orienta a parte contábil e fiscal.']];
+$('#pessoas').innerHTML=PESSOAS.map(p=>`<tr><td><b>${p[0]}</b></td><td>${p[1]}</td><td>${p[2]}</td></tr>`).join('');
+
+const CAT=[
+ ['Leitura Radiestésica Completa · 50 respostas','R$ 129,90','Relatório individual com práticas e recomendações. Nova leitura após 3 meses.','3 dias','Ativo','https://lp.gabirivetti.com.br/split-lr50',''],
+ ['Leitura Radiestésica do Amor','R$ 127,27','20 respostas (12 base + 8 da opção escolhida). PDF pelo WhatsApp.','3 dias úteis','Ativo','https://lp.gabirivetti.com.br/amor',''],
+ ['Leitura do Dinheiro e Prosperidade','R$ 127','20 respostas sobre a vida financeira. PDF pelo WhatsApp.','3 dias úteis','Ativo','https://leituraradiestesica.com/dinheiro','https://pay.hotmart.com/J105052361M?checkoutMode=10'],
+ ['Leitura do Propósito, Profissão e Caminho de Alma','R$ 127','20 respostas sobre propósito, talentos e caminho profissional. PDF pelo WhatsApp.','3 dias úteis','Ativo','https://leituraradiestesica.com/proposito','https://pay.hotmart.com/Q106373507S?checkoutMode=10'],
+ ['Leitura Kármica · votos, pactos e lealdades','R$ 127','10 temas: votos, pactos, acordos, lealdades e heranças. PDF pelo WhatsApp.','3 dias úteis','Ativo','https://leituraradiestesica.com/karmica','https://pay.hotmart.com/Q105713139C?checkoutMode=10'],
+ ['Combo 4 Leituras','R$ 397','Amor, Dinheiro e Prosperidade, Kármica e Propósito.','','Ativo','','https://pay.hotmart.com/A107853662K'],
+ ['Tarot Express · Leitura com Oráculo','R$ 67','Pelo WhatsApp. Manhã para tarde, tarde para noite, noite para manhã.','mesmo turno','Ativo','https://lp.gabirivetti.com.br/split-express','https://pay.hotmart.com/P108012571N?checkoutMode=10'],
+ ['Leitura Radiestésica 2027','R$ 147','20 perguntas em cinco áreas. Canva e PDF.','','Black Friday','','https://pay.hotmart.com/H107768626Y'],
+ ['Mapa Astrológico Individual 2027','R$ 197','Feito em três etapas, com calendário anual. Canva e PDF. Atenção: a Hotmart ainda está em R$ 147.','','Black Friday','','https://pay.hotmart.com/V107768589V'],
+ ['MEU 2027 · oferta combinada','Completo R$ 397 · Básico R$ 247','Duas versões: completa e básica. O que entra em cada uma: a confirmar.','','Ativo','https://lp3.gabirivetti.com.br/meu2027','https://pay.hotmart.com/O108199081W?off=1musikq8&checkoutMode=10'],
+ ['Mapa Kármico e de Vidas Passadas','a confirmar','Mapa astrológico kármico.','','Ativo','','https://pay.hotmart.com/B104286682L?checkoutMode=10'],
+ ['Tratamento Radiônico Completo · 8 em 1','a confirmar','Confirmar se é o mesmo que o tratamento coletivo de R$ 67 (até 10 pessoas por grupo).','','Ativo','','https://pay.hotmart.com/T108215007L'],
+ ['Protocolo de Desapego e Corte de Vínculos','R$ 97 (Black)','Protocolo digital.','','Black Friday','','https://pay.hotmart.com/L108320267K'],
+ ['Protocolo de Proteção e Reorganização Energética','R$ 97 (Black)','Protocolo digital.','','Black Friday','','https://pay.hotmart.com/A108320376D'],
+ ['Autotratamento Radiestésico','R$ 997','Curso gravado para cuidar do próprio campo com o pêndulo. Acesso vitalício.','','Ativo','','https://pay.hotmart.com/C106624035H?checkoutMode=10'],
+ ['Roda da Gabi','R$ 80/mês ou 12x R$ 75 no anual','Assinatura com renovação. Membro antigo que renovou até 30/11: R$ 60 mensal ou R$ 55/mês semestral e anual. Ver a aba Roda da Gabi.','recorrente','Ativo','https://rodadagabi.com/lp','https://pay.hotmart.com/S104355238T?checkoutMode=10'],
+ ['Astrolistix','a definir','Ferramenta digital de astrologia. Validado.','','Pré-lançamento','',''],
+ ['Formação Mesa Radiônica Selunarya','a definir','Ainda não existe. Projeto em desenvolvimento.','','Em projeto','',''],
+ ['Protocolo Prosperidade 88','R$ 197','88 áudios (8 meditações) e 8 PDFs. Valor individual da página do MEU 2027.','','A validar','',''],
+ ['Método Pirâmide da Vida com Ho\'oponopono','R$ 397','Imersão gravada da Déh Ponce, 7 blocos e 7 e-books, com 2 bônus. Valor individual da página do MEU 2027.','','A validar','','']];
+const WARN=['A validar','Em projeto','Pré-lançamento'];
+const lnk=(u,t)=>u?`<a href="${esc(u)}">${t}</a>`:`${t}: a cadastrar`;
+$('#catalogo').innerHTML=CAT.map(c=>`<div class="card prod"><span class="tag${WARN.includes(c[4])?' w':''}" style="align-self:flex-start">${c[4]}</span><h3 style="margin:4px 0 0">${c[0]}</h3><span class="pr">${c[1]}</span><span>${c[2]}</span>${c[3]?`<span class="ln">Prazo: ${c[3]}</span>`:''}<span class="ln">${lnk(c[5],'Página de vendas')} · ${lnk(c[6],'Checkout')}</span></div>`).join('');
+
+const FICHAS=[
+{n:'Leitura Radiestésica Completa · 50 respostas',p:'R$ 129,90',
+ q:'Uma leitura individual feita com pêndulo que mostra padrões, bloqueios e pontos cegos da vida da pessoa. É a leitura mais completa da casa.',
+ r:['50 respostas personalizadas','Orientações práticas para os próximos 7 dias','Pelo método: escala Hawkins, vidas passadas, cristais, banho ou chá, água solarizada, comandos de 21 dias e alma benevolente'],
+ pq:'Quem sente que algo não flui: atrai sempre o mesmo tipo de relação, trabalha e o dinheiro não rende, vive cansaço, peso emocional, ansiedade ou insônia.',
+ c:'Compra na Hotmart, recebe o contato da Ângela e envia os dados. Entrega em até 3 dias. Formato e canal de entrega: confirmar se é PDF pelo WhatsApp, como as outras leituras.',
+ x:'Nova leitura indicada depois de 3 meses. Não substitui acompanhamento médico ou psicológico.'},
+{n:'Leitura Radiestésica do Amor',p:'R$ 127,27 à vista ou 12x R$ 13,16',
+ q:'Um diagnóstico do campo energético amoroso. Dá respostas, confirma sensações, valida intuições e ajuda a quebrar ciclos que se repetem na vida amorosa.',
+ r:['20 respostas: 12 perguntas base e 8 da opção escolhida','Diagnóstico energético do campo afetivo','Comandos quânticos e rituais simples','Direcionamento emocional e plano de ação personalizado','Banho indicado e práticas por 21 dias'],
+ pq:'Três opções: para quem está solteira, para quem está em um relacionamento e para quem vive uma conexão confusa. Serve para quem atrai sempre o mesmo tipo de pessoa, ama mais do que recebe, não consegue soltar alguém ou vive as mesmas brigas.',
+ c:'Depois da compra, a pessoa acessa a área de membros, escolhe a opção e envia os dados. Não é sessão ao vivo nem videochamada. Cada leitura leva de 3 a 5 horas de análise. Entrega em PDF pelo WhatsApp em até 3 dias úteis.',
+ x:'Não substitui acompanhamento médico ou psicológico. Mostra tendência, sem garantia de resultado. Na página aparece "de R$ 297".'},
+{n:'Leitura do Dinheiro e Prosperidade',p:'R$ 127 à vista ou 12x R$ 13,13',
+ q:'Uma leitura dedicada à vida financeira. Investiga o que está bloqueando o dinheiro, quais padrões e crenças atrapalham a prosperidade e o que precisa acontecer para o fluxo se abrir.',
+ r:['20 respostas sobre a vida financeira','Bloqueios, padrões repetidos, crenças sobre dinheiro e merecimento, autossabotagem e medos','Onde está o dinheiro mais acessível agora','Banhos para prosperidade, cristais e comandos quânticos','Atitude prática para os próximos 7 dias'],
+ pq:'Quem sente que o dinheiro não vem, ou vem e vai embora, vive escassez, instabilidade ou estagnação, ou repete os mesmos erros com dinheiro.',
+ c:'Depois da compra, a pessoa acessa a área de membros e envia os dados. Não precisa estar online. Entrega em PDF pelo WhatsApp em até 3 dias úteis.',
+ x:'Não substitui tratamento médico, psicológico ou jurídico. Não prometer ganho de dinheiro.'},
+{n:'Leitura do Propósito, Profissão e Caminho de Alma',p:'R$ 127 à vista ou 12x R$ 13,13',
+ q:'Um olhar sobre como a alma da pessoa quer se expressar, quais talentos pedem espaço e como o trabalho pode se aproximar do que faz sentido para ela. Vai além da escolha de profissão.',
+ r:['20 respostas sobre propósito e trabalho','Chamado de alma, dharma principal e secundário','Dons naturais e talentos que ainda não foram reconhecidos','Fase profissional atual e ambiente de trabalho que combina com ela','Próximo passo coerente e comandos quânticos'],
+ pq:'Quem está em dúvida sobre o caminho profissional, sente que o trabalho não tem sentido ou está pensando em mudar.',
+ c:'Depois da compra, a pessoa acessa a área de membros e envia os dados. Entrega em PDF pelo WhatsApp em até 3 dias úteis.',
+ x:'A leitura não diz qual profissão seguir nem fecha um único caminho. Às vezes o propósito aparece como um ajuste, não como uma mudança radical. Não substitui tratamento médico, psicológico ou jurídico.'},
+{n:'Leitura Kármica · votos, pactos, acordos e lealdades',p:'R$ 127 à vista ou 12x R$ 13,13',
+ q:'Uma leitura sobre o que a pessoa carrega de outras histórias: votos, pactos, acordos e lealdades que ainda pesam, heranças da família e memórias kármicas.',
+ r:['10 temas: votos espirituais, pactos energéticos, acordos inconscientes, lealdades invisíveis, contratos de alma, heranças ancestrais, cordões energéticos, memórias kármicas, padrões repetitivos e portais de liberação','Comandos de libertação e comandos quânticos','Práticas para os próximos 7 dias'],
+ pq:'Quem vive padrões que se repetem sem explicação, sente que carrega algo da família ou tem a sensação de estar presa a algo antigo.',
+ c:'Depois da compra, a pessoa acessa a área de membros e envia os dados. Entrega em PDF pelo WhatsApp em até 3 dias úteis.',
+ x:'No Documento Matriz aparece "10 perguntas fixas + 10 dinâmicas", mas a página fala em 10 temas: confirmar. Não substitui tratamento médico, psicológico ou jurídico.'},
+{n:'Combo 4 Leituras',p:'R$ 397',
+ q:'As quatro leituras temáticas juntas: Amor, Dinheiro e Prosperidade, Propósito e Kármica.',
+ r:['As quatro leituras completas, cada uma no seu PDF','Separadas, somam cerca de R$ 508'],
+ pq:'Quem quer olhar para várias áreas da vida de uma vez ou já fez uma leitura e quer as outras.',
+ c:'Compra única na Hotmart. Os dados de cada leitura vão para a Ângela.',
+ x:'Confirmar com a Ângela o prazo das quatro juntas e se a entrega é de uma vez ou aos poucos. Ainda não há página de vendas.'},
+{n:'Leitura Express com Oráculo',p:'R$ 67 (a confirmar)',
+ q:'Uma pergunta, três cartas, uma resposta. Uma tiragem de três cartas do Tarô feita a partir da pergunta e da situação que a pessoa conta.',
+ r:['Resposta escrita para uma pergunta','Imagem das cartas que saíram','Interpretação em linguagem simples e uma orientação prática'],
+ pq:'Quem está pensando na mesma situação sem parar ou vive um momento de dúvida, como um relacionamento ou uma mudança. Não precisa saber tarô.',
+ c:'Depois da compra, a pessoa manda pelo WhatsApp a pergunta, a situação, o nome de batismo (como na certidão) e a data de nascimento. Entrega pelo WhatsApp no mesmo dia ou em até 15 horas, contando a partir do envio completo dos dados.',
+ x:'Uma pergunta por compra. Não responde sobre saúde, doença, morte, gravidez, processos judiciais ou a vida de outras pessoas. Sobre outra pessoa, só o que envolve a relação com a cliente. Não garante acontecimentos. Na página aparece "de R$ 97" e 3x R$ 23,91: confirmar o preço.'},
+{n:'Leitura Radiestésica 2027',p:'R$ 147',
+ q:'Um retrato energético do momento da pessoa e do ciclo que vem pela frente, feito com barômetros radiestésicos e pêndulo. Mostra onde a energia está, o que pesa, o que se repete e o que pede ajuste para o ano andar.',
+ r:['20 respostas em quatro grupos: o momento e a energia do ano; trabalho, dinheiro e direção; energia, cansaço e padrões; crescimento e cuidado','Atitude prática para os próximos 90 dias e uma mensagem espiritual final','PDF personalizado'],
+ pq:'Quem quer começar 2027 sabendo onde colocar a energia, entender por que certas histórias se repetem e decidir com mais clareza.',
+ c:'Depois da compra, a pessoa envia os dados no WhatsApp da leitura. Entrega em PDF pelo WhatsApp. Prazo: confirmar quando vendida sozinha (no MEU 2027 é de até 7 dias).',
+ x:'Não garante acontecimentos. Ainda falta a landing page própria para a Beth e a Rosane.'},
+{n:'Mapa Astrológico Individual 2027',p:'R$ 197',
+ q:'O mapa de nascimento da pessoa cruzado com os movimentos do céu de 2027. Mostra os principais ciclos, tendências e períodos do ano para ela, muito além do signo solar.',
+ r:['PDF individual de 10 a 13 páginas','Resumo do Sol, Lua e Ascendente','Os 3 a 5 movimentos astrológicos mais importantes do ano, com períodos, oportunidades e desafios','Cinco áreas: amor, carreira e propósito, dinheiro, família e lar, emoções e espiritualidade','O ano mês a mês e um direcionamento final com recomendações práticas'],
+ pq:'Quem gosta de astrologia e quer se preparar para decisões importantes do ano, sabendo quais temas pedem atenção em cada período.',
+ c:'A pessoa envia nome completo, data, horário e local de nascimento. Entrega em PDF pelo WhatsApp. Prazo: confirmar quando vendido sozinho (no MEU 2027 é de até 7 dias).',
+ x:'Análise simbólica: respeita o livre-arbítrio e não garante acontecimentos. Sem o horário de nascimento o mapa fica incompleto. A Hotmart ainda cobra R$ 147 e falta a landing page própria.'},
+{n:'MEU 2027',p:'Completo R$ 397 (12x R$ 41,06) · Basic R$ 247 (12x R$ 25,55)',
+ q:'A oferta da Black Friday do Brasil Holístico para começar 2027: as duas leituras do ano e, no plano completo, três bônus de prática.',
+ r:['Basic: Mapa Astrológico 2027 e Leitura Radiestésica 2027','Completo: as duas leituras e mais o Método Pirâmide da Vida com Ho\'oponopono, o Autotratamento Radiestésico com 6 meses de encontros ao vivo e o Protocolo Prosperidade 88','No completo, as cinco entregas somam R$ 1.935 em valor individual'],
+ pq:'Quem quer começar o ano com clareza sobre dinheiro, trabalho, família, amor e vida interior, e gosta de astrologia e espiritualidade aplicadas ao dia a dia.',
+ c:'Preenche a ficha de pré-aplicação e compra pela Hotmart. Os bônus são liberados na hora. No acesso da Hotmart está o WhatsApp da leitura, para onde vão nome completo, data, horário e local de nascimento. As duas leituras chegam em PDF pelo WhatsApp em até 7 dias depois dos dados completos.',
+ x:'Garantia de 15 dias corridos. Oferta de Black Friday: depois da campanha, os produtos são vendidos separados. Confirmar se a oferta segue no ar em dezembro e qual checkout é de cada plano.'},
+{n:'Autotratamento Radiestésico',p:'R$ 997',
+ q:'Um curso gravado para a pessoa aprender a cuidar do próprio campo energético com o pêndulo e gráficos radiestésicos, no seu ritmo e sem depender de um atendimento.',
+ r:['Videoaulas passo a passo, do primeiro movimento do pêndulo aos protocolos','Gráficos para imprimir: Desimpregnador de 60 Setas, Krim, Desembaraçador, Tri-Luxor, Turbilhão e Prosperador','Protocolos para limpeza, cortes energéticos, relacionamentos, autoestima, proteção e prosperidade','Aulas bônus com perguntas para usar com o pêndulo','Turma fundadora: 6 meses de encontros ao vivo com a Gabi','Acesso vitalício'],
+ pq:'Quem quer autonomia para cuidar da própria energia. Não precisa de experiência.',
+ c:'Acesso liberado na Hotmart logo após a compra.',
+ x:'É para uso em si mesma: não forma para atender outras pessoas. Não substitui cuidados médicos ou psicológicos. A pessoa precisa ter o próprio pêndulo.'},
+{n:'Protocolo Prosperidade 88',p:'R$ 197 (valor individual)',
+ q:'88 ativações de prosperidade e abundância, para ouvir uma por dia, em oito portais de 11 dias.',
+ r:['88 áudios gravados pela Gabi, entre eles 8 meditações','8 PDFs práticos para aplicar na vida'],
+ pq:'Quem quer uma prática diária e curta ligada a dinheiro e abundância.',
+ c:'Acesso pela Hotmart. Cada portal abre com uma meditação e um PDF, seguidos de áudios curtos de 3 a 4 minutos.',
+ x:'Hoje aparece como bônus do MEU 2027. Confirmar se é vendido sozinho e por qual link.'},
+{n:'Método Pirâmide da Vida com Ho\'oponopono',p:'R$ 397 (valor individual)',
+ q:'Imersão gravada conduzida pela Déh Ponce: Ho\'oponopono na prática para as quatro faces da vida, família, espiritualidade, saúde e trabalho.',
+ r:['Cerca de 3 horas em 7 blocos, cada um com seu e-book','Bônus: A criança interior e a família que ela carrega (4 encontros de 10 minutos e uma meditação)','Bônus: Jornada de 31 dias, com uma meditação de 6 minutos por dia','Acesso vitalício'],
+ pq:'Quem quer praticar Ho\'oponopono de forma mais consciente e cuidar de questões de família, mágoas e amor-próprio.',
+ c:'Acesso liberado na Hotmart logo após a compra.',
+ x:'Não substitui terapia ou tratamento médico. Hoje aparece como bônus do MEU 2027: confirmar se é vendido sozinho.'},
+{n:'Roda da Gabi',p:'R$ 80/mês ou 12x R$ 75',q:'A comunidade de assinatura para prática diária, com Relatório Energético todo mês.',r:['Explicação completa na aba Roda da Gabi'],pq:'',c:'',x:''},
+{n:'Mapa Kármico e de Vidas Passadas',p:'a confirmar',q:'',r:[],pq:'',c:'',x:'Explicação a escrever: o checkout não tem descrição e não achamos página de vendas.'},
+{n:'Tratamento Radiônico Completo · 8 em 1',p:'a confirmar',q:'',r:[],pq:'',c:'',x:'Explicação a escrever. No checkout o nome é "8 Tratamentos Radiônicos | Tratamento Completo". Confirmar se é o mesmo que o tratamento coletivo.'},
+{n:'Protocolos de Desapego e de Proteção',p:'R$ 97 cada (Black)',q:'',r:[],pq:'',c:'',x:'Explicação a escrever: os checkouts não têm descrição e não achamos página de vendas.'}];
+$('#fichas').innerHTML=FICHAS.map(f=>{const vazio=!f.q&&!f.r.length;const sec=(t,v)=>v?`<h4>${t}</h4><p>${esc(v)}</p>`:'';
+ return `<details class="card"><summary><span>${esc(f.n)}</span><span class="pr2">${esc(f.p)}</span></summary><div class="fb">${vazio?`<p class="note">${esc(f.x)}</p>`:
+ sec('O que é',f.q)+(f.r.length?`<h4>O que a pessoa recebe</h4><ul>${f.r.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`:'')+sec('Para quem é',f.pq)+sec('Como funciona',f.c)+(f.x?`<h4>Cuidados</h4><p class="note" style="margin:0">${esc(f.x)}</p>`:'')}</div></details>`}).join('');
+const LIN=[['Meditação e educação espiritual','Lei da Abundância, Equilibre-se em 21 Dias, Formação de Professores de Meditação. Disponibilidade a validar.'],['Formações técnicas','Radiestesia, astrologia, Selunarya. Separar cursos que existem dos planejados.'],['Reprogramação Mental Diária','Série contínua de áudios de até 3 minutos.'],['Roda da Gabi, estudos (modelo anterior)','365 estudos em áudio de 6 a 7 minutos.'],['Combo Novo Eu','Oferta na Hotmart; conteúdo, preço e entrega a confirmar.'],['Energia Astral e Mapas Kármicos','Situação comercial a confirmar.'],['Eventos, produtos físicos e ferramentas','Frentes de expansão; não presumir lançamento.']];
+$('#linhas').innerHTML=LIN.map(l=>`<tr><td><b>${l[0]}</b></td><td>${l[1]}</td></tr>`).join('');
+
+const MET=[['Leitura 50 perguntas','Escala Hawkins, vidas passadas, cristais, banho ou chá, água solarizada, comandos de 21 dias e alma benevolente.'],['Leitura do Amor','Perguntas em negrito, respostas de 5 a 7 linhas em parágrafo único, tendência sem garantia, banho indicado e práticas por 21 dias.'],['Leitura 2027','Cinco áreas, quatro perguntas cada: achado, significado, manifestação, direcionamento. Não repetir tema nem inventar aferições.'],['Mapa 2027','Etapa 1: dados natais e trânsitos de 2027. Etapa 2: resumo e 3 a 5 trânsitos. Etapa 3: calendário de 12 meses, 80 a 110 palavras por mês. Só avançar com autorização.'],['Mesa Selunarya','Frequência inicial e final, oito indicadores e sete chakras antes e depois, elementos, tratamentos, gráficos, raios e foto. Separar o que foi aferido do que é interpretação.'],['Tarot Express','Nome, data e pergunta. Foto de três cartas do acervo (T001 em diante), sem mostrar o código ao cliente. Sem certezas sobre terceiros ou futuro.']];
+$('#metodos').innerHTML=MET.map(m=>`<div class="card"><h3>${m[0]}</h3><p style="margin:0">${m[1]}</p></div>`).join('');
+
+const PR=[['P01 Assistente administrativo','Você apoia o administrativo do ecossistema Gabi Rivetti. Use somente os registros fornecidos e as políticas vigentes. Organize cada demanda por categoria, competência, valor, vencimento, responsável, status, evidência e próxima ação. Identifique dados ausentes, divergências e duplicidades. Não autorize pagamentos, invente valores ou exponha credenciais. Encaminhe exceções ao responsável.'],['P02 Conciliação semanal','Compare os extratos e a planilha Hotmart com a dashboard. Preserve ID, data, moeda, valor e conta. Separe vendas, taxas, estornos, transferências internas e despesas. Entregue correspondências, lançamentos sem par, duplicidades, divergências de valor e ações de correção. Não altere o registro original sem aprovação.'],['P03 Fechamento contábil','Com base na competência [mês/ano], confira notas dos colaboradores, notas de ferramentas enviadas por Jader e extratos Itaú, Nubank e Hotmart. Gere checklist de recebido, ausente, inconsistente e enviado. Identifique responsável e prazo. Não marque como enviado sem evidência.'],['P04 Atendimento','Redija resposta breve, humana e acolhedora, no tom Gabi Rivetti. Use somente o nome, produto, status e prazo confirmados. Explique o próximo passo e evite prometer o que não foi autorizado. Se houver dúvida técnica, financeira ou exceção, encaminhe à pessoa responsável.'],['P05 Produção personalizada','Use o prompt mestre vigente do produto e os dados exclusivos deste cliente. Não misture atendimentos, não invente medições ou dados técnicos, respeite etapas e padrão editorial. Entregue para revisão humana. Este prompt é um controle transversal, não substitui o método específico.']];
+$('#prompts').innerHTML=PR.map((p,i)=>`<details><summary>${p[0]}</summary><div class="quote"><p>${p[1]}</p><button class="ghost" data-copy="pr${i}">Copiar</button></div></details>`).join('');
+
+$('#fluxo').innerHTML=['Pedido aprovado','Oferta identificada','Dados do cliente','Fila de produção','Execução','Revisão','Entrega','Confirmação','Suporte ou encerramento'].map(x=>`<span>${x}</span>`).join('<i>→</i>');
+const EV=[['Venda aprovada','Criar pedido pelo ID da transação; conferir oferta, pagamento e dados.'],['Pagamento pendente','Não começar a entrega até confirmar, salvo exceção aprovada.'],['Dados incompletos','Pedir só o que falta; registrar contato e novo prazo.'],['Assinatura ativa','Conferir acesso e enviar as orientações da Roda.'],['Recorrência com falha','Ver status na Hotmart; orientar a atualizar o pagamento sem pedir dados do cartão.'],['Cancelamento','Registrar a data; separar fim de renovação de reembolso.'],['Reembolso ou contestação','Conferir status, regra da oferta, acesso e impacto no caixa.'],['Entrega concluída','Guardar comprovante, data, arquivo ou link e status do suporte.']];
+$('#eventos').innerHTML=EV.map(e=>`<tr><td><b>${e[0]}</b></td><td>${e[1]}</td></tr>`).join('');
+const RESP=[['Compra aprovada','Olá, [nome]! Sua compra foi confirmada. Para seguirmos com [produto], precisamos de [dados]. Assim que estiver tudo certinho, vamos encaminhar sua solicitação para a próxima etapa. O prazo da sua oferta é [prazo].'],['Dados pendentes','Olá, [nome]! Estamos organizando a sua entrega e ficou faltando [informação]. Você consegue nos enviar por aqui, por favor? Assim conseguimos dar continuidade ao seu atendimento.'],['Acesso à Roda','Olá, [nome]! Vamos te ajudar com o acesso à Roda da Gabi. Você pode confirmar o e-mail usado na compra? Com ele, conseguimos verificar seu cadastro e orientar o próximo passo.'],['Pagamento ou recorrência','Olá, [nome]! Identificamos que o pagamento ainda não está confirmado na plataforma. Vamos verificar o status da sua assinatura e te orientar pelo canal oficial da Hotmart. Não precisamos dos dados completos do seu cartão.'],['Entrega em acompanhamento','Olá, [nome]! Estamos acompanhando o seu pedido de [produto]. O status atual é [status]. Assim que a próxima etapa for concluída, vamos te avisar por [canal].'],['Cancelamento ou reembolso','Olá, [nome]! Recebemos sua solicitação. Vamos conferir os dados da compra e as condições da sua oferta para te orientar sobre o procedimento correto.']];
+$('#respostas').innerHTML=RESP.map((r,i)=>`<div class="quote"><b>${r[0]}</b><p>${r[1]}</p><button class="ghost" data-copy="rs${i}">Copiar</button></div>`).join('');
+const COPY={};PR.forEach((p,i)=>COPY['pr'+i]=p[1]);RESP.forEach((r,i)=>COPY['rs'+i]=r[1]);
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;try{await navigator.clipboard.writeText(COPY[b.dataset.copy]);b.textContent='Copiado'}catch{b.textContent='Selecione e copie'}setTimeout(()=>b.textContent='Copiar',2000)});
+
+const COL=[[1,'Adriana (tutora)','Fixo',200,'Sem NF, via sócio'],[1,'Karen (tutora)','Fixo',200,'Sem NF, via sócio'],[1,'Beth','Fixo',600,'Sem NF, via sócio'],[1,'Naty (tutora)','Fixo',300,''],[1,'Rosane','Fixo',600,''],[1,'Rosane','Variável',null,'Fechamento enviado por ela'],[1,'Ângela','Variável',null,'Fechamento enviado por ela'],[1,'Cleber','Variável',null,'Fechamento quinzenal'],[1,'Carol','Variável',null,'Fechamento quinzenal'],[15,'Ângela','Variável',null,'Fechamento quinzenal'],[15,'Rosane','Variável',null,'Fechamento quinzenal'],[15,'Cleber','Variável',null,'Fechamento quinzenal'],[15,'Carol','Variável',null,'Fechamento quinzenal']];
+$('#colab').innerHTML=COL.map(c=>`<tr><td class="n">${String(c[0]).padStart(2,'0')}</td><td><b>${c[1]}</b></td><td>${c[2]}</td><td class="n">${c[3]?brl(c[3]):'variável'}</td><td>${c[4]}</td></tr>`).join('');
+$('#tot-fixo').textContent=brl(COL.reduce((a,c)=>a+(c[3]||0),0));
+const OB=[[5,'Documentos para a Contabilidade Foguete','Mensal, no Drive da contabilidade'],[10,'Honorário contábil','R$ 1.621,00'],[20,'Imposto sobre pró-labore','Estimativa R$ 1.507,53 (antes R$ 502,51); confirmar guia'],[25,'Impostos mensais','Dois boletos, variáveis'],[30,'Imposto trimestral','Variável; último 30/10/2026, próximo 30/01/2027']];
+$('#obrig').innerHTML=OB.map(o=>`<tr><td class="n">${String(o[0]).padStart(2,'0')}</td><td><b>${o[1]}</b></td><td>${o[2]}</td></tr>`).join('');
+
+const TOOLS=[['Hotmart','Vendas, assinaturas, relatórios, saldo e saques. Acesso por função.'],['Itaú e Nubank','Extratos, tesouraria e pagamentos. Acesso individual.'],['Dashboard','Controle gerencial e conferência das vendas.'],['Google Drive','Arquivos internos, produtos, acervo do Tarot Express e Drive da Foguete.'],['Trello','Quadro Central da Empresa (processos, produtos, comprovantes) e quadro Social Media e Comunicação.'],['Datacrazy','CRM e automação: contatos das clientes, campanhas e o painel financeiro conectado. É a ferramenta que reúne quase tudo. Quem cuida e quem tem acesso: a confirmar.'],['WhatsApp','Atendimento e Leitura Express. Canais e titulares a mapear.'],['Canva','Diagramação de leituras e mapas, com templates oficiais.'],['ChatGPT','Prompts e apoio à produção, sempre com revisão humana.'],['ElevenLabs','Áudios e roteiros com pausas.'],['Instagram e sites','@gabirivetii, @portugalholistico, @brasilholistico, portugalholistico.com. Demais a confirmar.']];
+$('#tools').innerHTML=TOOLS.map(t=>`<tr><td><b>${t[0]}</b></td><td>${t[1]}</td></tr>`).join('');
+const ONB=[['Conhecer a casa','História, marcas, propósito, públicos, produtos e sócios.'],['Receber acessos','Permissões individuais: dashboard, Drive, Hotmart e contas autorizadas.'],['Observar','Acompanhar uma conferência financeira, um fechamento e a fila de pedidos.'],['Fazer com apoio','Preparar pagamentos, importar relatórios, conciliar e montar o checklist contábil com revisão.'],['Fazer sozinha','Tocar as rotinas, registrar comprovantes, levar exceções e entregar relatórios.'],['Melhorar','Atualizar procedimentos, anotar dúvidas e sugerir automações.']];
+const PORTAS=[['onb-roda','🌀','Entrou na Roda','Boas-vindas, primeiros 7 dias e o que tem na Roda.'],['onb-equipe','🤝','Chegou para trabalhar','Primeira semana, regras e a quem pedir ajuda.'],['onb-parceiro','🌿','Quer ser parceiro','Quem somos, o que importa e como seguir.'],['onb-fin','🧾','Vai cuidar do financeiro','Rotina, acessos e quando está pronta.']];
+$('#onb-portas').innerHTML=PORTAS.map(p=>`<button class="card porta" data-go="${p[0]}"><span style="font-size:26px">${p[1]}</span><h3 style="margin:6px 0">${p[2]}</h3><p style="margin:0">${p[3]}</p></button>`).join('');
+$('#onb-portas').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)document.getElementById(b.dataset.go).scrollIntoView({behavior:'smooth'})});
+const ONBEQ=[['Dia 1 · Conhecer a casa','Ler as abas Quem somos, Equipe e Processos. Entender o caminho do cliente do começo ao fim.'],['Dia 1 · Receber acessos','Só o que a função pede: Trello, Drive, WhatsApp ou Instagram, Hotmart. Cada acesso é pessoal.'],['Dia 2 · Conhecer os produtos','Aba Produtos e Roda da Gabi: o que cada um entrega, prazo e para quem é.'],['Dias 3 e 4 · Acompanhar','Sentar junto de quem já faz a função e observar o dia a dia, com as dúvidas anotadas.'],['Dia 5 · Fazer com apoio','Fazer as primeiras tarefas com alguém revisando.'],['Fim da 2ª semana · Conversa','Conversa com um sócio: o que está claro, o que falta e próximos passos.']];
+$('#onb-eq').innerHTML=ONBEQ.map((o,i)=>`<div class="card"><span class="tag">Passo ${i+1}</span><h3 style="margin-top:8px">${o[0]}</h3><p style="margin:0">${o[1]}</p></div>`).join('');
+const PARC=[['Terapeutas','Hoje a porta é pelos cursos e, no futuro, pelas formações e pelo portal de terapeutas do Brasil Holístico.'],['Marcas e produtos','Cristais, velas, livros e bem-estar que conversam com o público da Gabi.'],['Afiliados','Venda dos produtos pela Hotmart, com link próprio. Regras a definir.'],['Conteúdo e imprensa','Entrevistas, lives, podcasts e colaborações nas redes.']];
+$('#onb-parc').innerHTML=PARC.map(p=>`<div class="card"><h3>${p[0]}</h3><p style="margin:0">${p[1]}</p></div>`).join('');
+$('#onb').innerHTML=ONB.map((o,i)=>`<div class="card"><span class="tag">Etapa ${i+1}</span><h3 style="margin-top:8px">${o[0]}</h3><p style="margin:0">${o[1]}</p></div>`).join('');
+
+const JOR=[['Conhece a Gabi','Instagram, blog, grupo do signo no WhatsApp, horóscopo gratuito, anúncios.','Déborah e Jader'],['Compra direto ou conversa com a equipe','Dois caminhos. Pelo tráfego pago, ela pode comprar direto no link, sem falar com ninguém. Ou chama no Direct do Instagram ou no WhatsApp, é acolhida e conta o que vive.','Jader (tráfego) ou Rosane e Beth'],['Escolhe o produto','Pode acontecer na conversa, depois de uma compra anterior ou de tanto acompanhar o Instagram da Gabi. Portas de entrada: Tarot Express, Leitura do Amor, Leitura 50 respostas.','A própria cliente, com Rosane e Beth'],['Compra na Hotmart','Depois da compra ela recebe acesso a um PDF com o contato da Ângela.','Hotmart'],['Envia os dados para a Ângela','Pelo contato do PDF, manda à Ângela os dados para gerar o mapa ou a leitura: nome, data, pergunta, conforme o produto.','Ângela'],['Produção','Feita com o método e o prompt mestre do produto, com os dados só daquela cliente.','Ângela'],['Revisão e entrega','Revisão: nome, produto, tom da Gabi, sem promessa de cura. Entrega pelo canal combinado.','Ângela'],['Pós-entrega','Ângela acompanha depois da entrega: pergunta como foi, tira dúvidas, pede depoimento com autorização.','Ângela'],['Continuidade','Nova venda: Roda da Gabi, nova leitura em 3 meses, tratamentos. O lead fica na base.','Rosane e Beth'],['Autonomia','Método de Autotratamento, outro tratamento e, no futuro, formações. A cliente continua na base.','Gabi']];
+$('#jornada-flow').innerHTML=JOR.map((j,i)=>`<span>${i+1}. ${j[0]}</span>`).join('<i>→</i>');
+$('#jornada').innerHTML=JOR.map((j,i)=>`<div class="card"><span class="tag">Etapa ${i+1}</span><h3 style="margin-top:8px">${j[0]}</h3><p style="margin:0">${j[1]}</p><p class="note" style="margin-top:8px">Quem cuida: ${j[2]}</p></div>`).join('');
+const AREAS=[['Direção','Gabi','Estratégia, métodos, conteúdo autoral, aprovação de conteúdo e de produtos novos.'],['Comunicação','Déborah','Posts, blog, roteiros, copy, marca e calendário editorial.'],['Growth e tráfego','Jader','Campanhas, criativos, funis, cadastro de ofertas na Hotmart, relatório semanal.'],['Comercial','Rosane (Instagram) e Beth (WhatsApp)','Acolher, indicar o produto certo, enviar o link oficial, confirmar a venda, pós-venda.'],['Produtos e suporte','Ângela','Recebe os dados, produz, revisa, entrega, faz o pós-entrega e tira dúvidas da Roda e dos produtos.'],['Financeiro','Carol Lucena','Pagamentos, comprovantes, conciliação e contabilidade. Resolve problemas de pagamento de produtos e da assinatura da Roda.'],['Roda da Gabi','Adriana, Karen e Naty','Acompanhar a comunidade, encontros e práticas.'],['Contabilidade','Foguete','Recebe os documentos até o dia 5, apura impostos e lucro.']];
+$('#areas').innerHTML=AREAS.map(a=>`<div class="card"><span class="tag">${a[0]}</span><h3 style="margin-top:8px">${a[1]}</h3><p style="margin:0">${a[2]}</p></div>`).join('');
+const PROCS=[
+ ['Comercial',[['Regras','Usar só links oficiais. Não prometer resultado, cura ou certeza sobre o futuro ou sobre outras pessoas. Desconto ou exceção só com um sócio. Nunca pedir dados do cartão.'],['1. Receber o contato','Responder em até 2 horas no horário de atendimento (proposta; horário a definir). Ex.: "Oi, [nome]! Que bom te ver por aqui. Me conta, o que te trouxe até a Gabi hoje?"'],['2. Acolher e entender','Ouvir antes de oferecer: o que está vivendo, se é amor, trabalho ou visão geral, se já fez leitura. Anotar para não repetir perguntas.'],['3. Indicar o produto certo','Dúvida pontual: Tarot Express. Relacionamento: Leitura do Amor. Visão completa: Leitura 50 respostas. Próximo ano: Leitura ou Mapa 2027. Energia pesada: tratamento. Prática contínua: Roda.'],['4. Enviar o link oficial','Copiar da aba Produtos, com a origem no fim. Dizer o que ela recebe e o prazo, e avisar que vamos pedir alguns dados depois do pagamento.'],['5. Acompanhar sem pressionar (proposta)','Sem compra em 24 horas: uma mensagem gentil. Sem resposta: mais uma em 3 dias. Depois, parar.'],['6. Confirmar e passar para a produção','Conferir o pagamento na Hotmart, enviar a mensagem de compra aprovada e lembrar a cliente de que o contato da Ângela está no PDF da compra. Se ela já mandou dados pelo atendimento, repassar à Ângela: cliente, produto, número da transação, canal e dados.'],['7. Registrar a venda','Planilha com data, cliente, produto, valor, transação e canal. Base do fechamento dos dias 1 e 15. Enviar à Carol Lucena até 3 dias antes.'],['8. Pós-venda e recompra','Perguntar como foi, oferecer o próximo passo e anotar a data da nova leitura em 3 meses.']]],
+ ['Atendimento e entrega',[['1. Receber os dados','A cliente compra na Hotmart, recebe o PDF com o contato da Ângela e manda os dados para ela. Ângela confere na Hotmart se a compra está aprovada. Pagamento com problema: passar para a Carol Lucena.'],['2. Conferir os dados','Usar as respostas prontas da aba Atendimento. Se faltar algo, pedir só o que falta e registrar o novo prazo.'],['3. Fila de produção','Ângela: um prazo por pedido. Nunca misturar dados de clientes nem inventar medições.'],['4. Revisão','Nome, pedido, versão do prompt, coerência, tom da Gabi, arquivo, canal e prazo. Nada de promessa de cura ou resultado.'],['5. Entregar e registrar','Enviar pelo canal combinado, guardar data, arquivo e comprovante, marcar como entregue e avisar quem vendeu.'],['Casos especiais','Dúvidas sobre a Roda ou um produto: Ângela. Problema de pagamento ou assinatura da Roda com falha: Carol Lucena, orientando a cliente pela Hotmart. Cancelamento: separar não renovar de reembolso. Reembolso ou contestação: decisão com um sócio.']]],
+ ['Financeiro e contabilidade',[['Como pagar qualquer conta','Juntar o documento, conferir favorecido, mês, valor e vencimento, ver se já não foi pago, pedir aprovação (até R$ 10.000,00 um sócio, acima disso dois), pagar pela conta autorizada e anexar o comprovante no Trello.'],['Dias 1 a 5','Dia 1: equipe fixa e fechamentos. Até o dia 5: notas, notas das ferramentas e extratos para a Foguete.'],['Dias 10 a 15','Dia 10: honorário contábil. Dia 15: fechamentos variáveis e distribuição de lucros do mês anterior.'],['Dias 20 a 30','Dia 20: imposto do pró-labore. Dia 25: impostos mensais. Dia 30: imposto trimestral (jan, abr, jul, out). Último dia útil: abrir a coluna do mês seguinte no Trello.'],['Toda semana','Exportar vendas e assinaturas da Hotmart, conferir com os extratos e a dashboard, marcar conciliado, pendente ou divergente.'],['Relatório aos sócios (proposta)','Saldos, faturamento por produto, despesas, resultado, lucro a distribuir, assinaturas ativas e cancelamentos da Roda.']]],
+ ['Conteúdo',[['Da pauta ao post','Pauta, roteiro, produção, aprovação da Gabi, agendado, postado e métricas. Responsável: Déborah.'],['Blog','Um artigo por evento do céu e 12 de signo por mês, com chamada para o produto certo.'],['Grupos do signo','Áudio semanal da Gabi com o recado do céu.']]],
+ ['Tráfego (proposta)',[['1. Briefing','Produto, público, objetivo e verba.'],['2. Criativos','Produzir e aprovar.'],['3. Subir a campanha','Com o link oficial e a origem.'],['4. Acompanhar e relatar','Investimento e vendas todo dia. Relatório semanal com CPA e conversão. A verba do mês conta como um contrato só no limite de R$ 10.000,00.']]],
+ ['Gestão',[['Produto novo (proposta)','Ideia no banco, Gabi valida, sócios definem preço, Jader cadastra na Hotmart, cartão com links, treinar o comercial, prompt mestre para a produção, plano de conteúdo e tráfego, lançar.'],['Reunião mensal dos sócios (proposta)','Resultado, lucros, metas, decisões de produto, preço e verba, pendências.'],['Entrada e saída de pessoas','Acessos individuais, nunca senha compartilhada. Na saída, passagem por escrito e acessos retirados no mesmo dia.']]]];
+$('#procs').innerHTML=PROCS.map(([t,st])=>`<details><summary>${t}</summary><div style="padding:12px 4px">${st.map(x=>`<div class="pstep"><b>${x[0]}</b><p>${x[1]}</p></div>`).join('')}</div></details>`).join('');
+const PILARES=[['Aprenda','Estudos, Clube de Leitura, aulas, áudios e conteúdos que aprofundam.'],['Pratique','Frequências em Hz, ferramentas e rituais para o dia a dia.'],['Cuide da sua energia','Rituais coletivos de prosperidade, limpeza, proteção e blindagem, cortes energéticos e Reiki emergencial para você e seu pet.'],['Caminhe em comunidade','Encontros ao vivo toda semana, Cartas da Semana e trocas reais.']];
+$('#roda-pilares').innerHTML=PILARES.map((p,i)=>`<div class="card"><span class="tag">0${i+1}</span><h3 style="margin-top:8px">${p[0]}</h3><p style="margin:0">${p[1]}</p></div>`).join('');
+const RAREAS=[['Ferramentas da Roda','Oráculo, Planner, Pausa, Gratidão, Ressignificação, Minuto Meditativo (2 minutos por dia da semana), indicação de cristais e de água solarizada.'],['Estudos da Roda','Meditações guiadas, frequências em Hz, mantras, aulas, cristais e pedras, banhos energéticos, água solarizada, animais de poder e gravações.'],['Calendário e Encontros','Calendário, encontros ao vivo semanais e Clube de Leitura.'],['Rituais Coletivos e Práticas','Rituais coletivos, Reiki, Reiki Emergencial, Apometria e Calma Interior. Ao vivo e gravados.']];
+$('#roda-areas').innerHTML=RAREAS.map(a=>`<div class="card"><h3>${a[0]}</h3><p style="margin:0">${a[1]}</p></div>`).join('');
+const CANAIS=[['Blog de artigos','Textos de astrologia que atraem pelo Google e levam para leituras e para a Roda.','Déborah'],['Conta gratuita e horóscopo','Horóscopo diário, trânsitos da semana, previsões pro mapa e gerador de mantras. Gera cadastro.','Site'],['Grupos de WhatsApp por signo','Áudio semanal da Gabi com o recado do céu. Gratuito.','Gabi'],['Instagram','Posts, Post bom dia, bastidores e recortes de vídeo. Vendas pelo direct.','Déborah e Rosane'],['Roda da Gabi','Página de vendas, quiz de 6 perguntas, plataforma, Cartas da Semana e encontros ao vivo.','Gabi e tutoras'],['WhatsApp comercial','Atendimento e fechamento de vendas.','Beth'],['Tráfego pago','Anúncios para produtos e captação.','Jader'],['E-mail','A mapear.','A definir']];
+$('#canais').innerHTML=CANAIS.map(c=>`<div class="card"><h3>${c[0]}</h3><p style="margin:0">${c[1]}</p><p class="note" style="margin-top:8px">Quem cuida: ${c[2]}</p></div>`).join('');
+$('#kw').innerHTML=['signos','amor','dinheiro','sorte','ciclo','kármico','vida','sinais','próximos anos','finalmente','retrógrado','Plutão','semana','hoje','curar','encerra','recado','nome de cada signo'].map(k=>`<span>${k}</span>`).join('');
+
+route();
+
+/* calendário de conteúdo de dezembro */
+{const el=document.getElementById('cal-dados');if(el){const R=JSON.parse(el.textContent);
+ const n=s=>R.filter(x=>s(x[8])).length;const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const pub=n(s=>/^Publicado/.test(s)),ag=n(s=>/^Agendado/.test(s)),bs=n(s=>/Business Suite/.test(s)),fa=n(s=>/^FALTA/.test(s));
+ document.getElementById('cal-res').innerHTML=[[R.length,'postagens no mês','de 02 a 31/12'],[pub,'já publicadas',''],[ag+bs,'agendadas',ag+' no Windsor e '+bs+' para agendar no Business Suite'],[fa,'faltam produzir','cortes de vídeo e 1 post']].map(k=>`<div class="card"><b style="display:block;font:400 30px/1.1 Marcellus,serif;color:var(--deep)">${k[0]}</b><span style="font-weight:700">${k[1]}</span>${k[2]?`<small style="display:block;color:var(--mut);font-size:13px;margin-top:4px">${k[2]}</small>`:''}</div>`).join('');
+ const vids=[...new Set(R.filter(x=>/^FALTA/.test(x[8])).map(x=>x[5].replace(/^FALTA: /,'').replace(/ \(corte.*$/,'')))];
+ const fd=R.filter(x=>/^FALTA/.test(x[8])).map(x=>x[0]);
+ document.getElementById('cal-falta').innerHTML=`<b>Falta produzir (${fd[0]} a ${fd[fd.length-1]}):</b> ${vids.map(esc).join(' · ')}.`;
+ const hj=new Date();const hoje=hj.getFullYear()===2026&&hj.getMonth()===11?String(hj.getDate()).padStart(2,'0')+'/12':'';
+ const SEM=[['Semana 1',2,6],['Semana 2',7,13],['Semana 3',14,20],['Semana 4',21,27],['Semana 5',28,31]];
+ const st=s=>/^Publicado/.test(s)?'ok':/^FALTA/.test(s)?'f':/Business|Gabi posta/.test(s)?'w':'';
+ document.getElementById('cal-sem').innerHTML=SEM.map(([nm,a,b])=>{const dias=R.filter(x=>{const d=+x[0].slice(0,2);return d>=a&&d<=b});const datas=[...new Set(dias.map(x=>x[0]))];
+  const aberta=hoje&&datas.includes(hoje)||(!hoje&&a===2);
+  return `<details class="calsem"${aberta?' open':''}><summary>${nm} · ${String(a).padStart(2,'0')} a ${String(b).padStart(2,'0')}/12 · ${dias.length} postagens</summary>`+datas.map(d=>{const it=dias.filter(x=>x[0]===d);
+   return `<div class="calday${d===hoje?' hoje':''}">${d} · ${esc(it[0][1])} <span class="note">${esc(it[0][2])}</span></div><div class="scroll"><table class="stack"><thead><tr><th>Horário</th><th>Formato</th><th>Conteúdo</th><th>Perfil</th><th>Status</th></tr></thead><tbody>`+
+   it.map(x=>`<tr><td>${esc(x[3])}</td><td>${esc(x[4])}</td><td>${esc(x[5])}${x[7]?`<details class="calleg"><summary>legenda</summary><p>${esc(x[7])}</p></details>`:''}</td><td>${esc(x[6])}</td><td><span class="tag ${st(x[8])}">${esc(x[8])}</span></td></tr>`).join('')+'</tbody></table></div>'}).join('')+'</details>'}).join('');
+}}
+/* listas compartilhadas: avisos, metas, ideias, tráfego */
+const LISTS=['avisos','metas','ideias','trafego'];
+const fmt=t=>t?new Date(t).toLocaleDateString('pt-BR',{day:'2-digit',month:'short'}).replace('.',''):'';
+const EMPTY={avisos:'Nenhum aviso no momento.',metas:'Nenhuma meta cadastrada para este mês.',ideias:'Nenhuma ideia guardada ainda. A primeira pode ser sua.',trafego:'Nenhuma campanha registrada.'};
+LISTS.forEach(l=>{$('#ls-'+l).innerHTML=`<li><span class="tx note">${EMPTY[l]}</span></li>`;$('#st-'+l).textContent='Conectando…'});
+let db=null;let ro2=false;
+(async()=>{try{db=await window.claude?.use?.('db')}catch{db=null}
+ if(!db){LISTS.forEach(l=>{$('#st-'+l).textContent='Esta lista funciona quando o painel é aberto no Claude, com acesso de edição.';document.querySelectorAll(`form[data-list=${l}] input,form[data-list=${l}] button,form[data-list=${l}] select`).forEach(x=>x.disabled=true)});return}
+ LISTS.forEach(l=>{const st=$('#st-'+l);const tm=setTimeout(()=>st.textContent='Não foi possível carregar agora. Tente de novo em instantes.',10000);
+  db.collection(l).orderBy('t','desc').limit(300).onSnapshot(snap=>{if(!snap.metadata.fromCache){clearTimeout(tm);st.textContent=''}
+   const ul=$('#ls-'+l);ul.innerHTML='';if(snap.empty){ul.innerHTML=`<li><span class="tx note">${EMPTY[l]}</span></li>`;return}
+   for(const d of snap.docs){const v=d.data()||{};const li=document.createElement('li');if(v.feito)li.className='done';
+    const tx=document.createElement('span');tx.className='tx';tx.textContent=String(v.texto||'');const m=document.createElement('span');m.className='meta';m.textContent=[v.marca,fmt(v.t)].filter(Boolean).join(' · ');tx.append(m);
+    const ac=document.createElement('span');ac.className='acts';
+    const b1=document.createElement('button');b1.className='ghost';b1.textContent=v.feito?'Reabrir':(l==='ideias'?'Virou projeto':'Feito');b1.onclick=()=>write(()=>db.collection(l).doc(d.id).update({feito:!v.feito}),l);
+    const b2=document.createElement('button');b2.className='ghost';b2.textContent='Apagar';b2.setAttribute('aria-label','Apagar item');b2.onclick=()=>{if(b2.dataset.ok){write(()=>db.collection(l).doc(d.id).delete(),l)}else{b2.dataset.ok=1;b2.textContent='Confirmar';setTimeout(()=>{delete b2.dataset.ok;b2.textContent='Apagar'},3000)}};
+    if(!ro2)ac.append(b1,b2);li.append(tx,ac);ul.append(li)}},
+   e=>{clearTimeout(tm);st.textContent='A lista parou de atualizar. Recarregue a página para ver o mais recente.'})});
+})();
+async function write(fn,l){try{await fn();$('#st-'+l).textContent=''}catch(e){const c=e?.code;
+ if(c==='invalid_argument'){ro2=true;$('#st-'+l).textContent='Seu acesso é só de leitura. Peça acesso de edição para incluir itens.'}
+ else if(c==='quota_exceeded'){$('#st-'+l).textContent='A lista está cheia. Apague itens antigos para incluir novos.'}
+ else{$('#st-'+l).textContent='Não deu para salvar agora. Tente de novo.'}}}
+/* projetos: estrutura na página, conteúdo salvo no db (coleção projetos) */
+{
+const ETAPAS=[['ideia','Ideia central','O que é o projeto e por que fazer agora.'],['funciona','Como vai funcionar','Passo a passo, da compra à entrega.'],['entrega','Como vai ser entregue','Formato, canal e prazo.'],['quem','Quem executa','Quem faz cada parte.'],['valor','Valor de venda','Preço à vista, parcelado e ofertas.'],['trafego_inv','Investimento em tráfego','Quanto, onde e por quanto tempo.'],['trafego_and','Como o tráfego está andando','Atualizações com data: gasto, vendas, custo por venda.'],['artes','Artes para as redes sociais','Posts, stories, reels e anúncios, com links.'],['metricas','Métricas e avaliação','Resultado final e o que aprendemos.']];
+const TIPOS=['Mapas','Leituras','Tratamentos','Atendimentos','Cursos','Comunidade','Campanhas','Outros'];
+const STATUS=['Ideia','Planejando','Em produção','No ar','Pausado','Encerrado'];
+const BASE=[
+ {id:'mapa-astrologico-2027',nome:'Mapa Astrológico 2027',tipo:'Mapas',dica:{ideia:'Mapa natal cruzado com o céu de 2027: ciclos, tendências e períodos do ano.',entrega:'PDF de 10 a 13 páginas pelo WhatsApp.',valor:'R$ 197 (a Hotmart ainda cobra R$ 147).',funciona:'A cliente envia nome completo, data, horário e local de nascimento.'}},
+ {id:'mapa-radionico-2027',nome:'Mapa Radiônico 2027',tipo:'Mapas',dica:{}},
+ {id:'leitura-express-2027',nome:'Leitura Express 2027',tipo:'Leituras',dica:{ideia:'Uma pergunta, três cartas, uma resposta.',entrega:'Resposta escrita e imagem das cartas pelo WhatsApp, no mesmo dia ou em até 15 horas.'}},
+ {id:'leitura-50-perguntas-2027',nome:'Leitura das 50 Perguntas 2027',tipo:'Leituras',dica:{valor:'R$ 129,90.',entrega:'Até 3 dias.',quem:'Ângela recebe os dados, produz e entrega.'}},
+ {id:'leitura-do-amor-2027',nome:'Leitura do Amor 2027',tipo:'Leituras',dica:{valor:'R$ 127,27 à vista ou 12x R$ 13,16.',entrega:'PDF pelo WhatsApp em até 3 dias úteis.',quem:'Ângela recebe os dados, produz e entrega.'}},
+ {id:'atendimento-com-a-gabi',nome:'Atendimento com a Gabi',tipo:'Atendimentos',dica:{}}];
+const DOCS={};let pdb=null,pro=false;
+const pst=t=>$('#pj-st').textContent=t;
+$('#pj-tipo').innerHTML=TIPOS.map(t=>`<option>${t}</option>`).join('');
+const prog=d=>ETAPAS.filter(e=>String(d['f_'+e[0]]||'').trim()).length;
+const all=()=>{const list=BASE.map(b=>({...b,...(DOCS[b.id]||{}),id:b.id,dica:b.dica,base:true}));
+ for(const [id,d] of Object.entries(DOCS))if(d.custom&&!BASE.some(b=>b.id===id))list.push({...d,id,dica:{}});return list};
+const built={};
+function card(p){const el=document.createElement('details');el.className='card pj';el.id='pj-'+p.id;
+ el.innerHTML=`<summary><span class="pjn"></span><span class="tag pjs"></span></summary><div class="pjb">
+ <div class="pjbar" style="margin-bottom:14px"><i></i></div>
+ <div class="pjmeta"><div><label>Situação</label><select data-k="status">${STATUS.map(x=>`<option>${x}</option>`).join('')}</select></div>
+ <div><label>Responsável</label><input data-k="resp" maxlength="80" placeholder="Quem puxa o projeto"></div>
+ <div><label>Lançamento ou prazo</label><input data-k="prazo" maxlength="40" placeholder="Ex.: 15/01/2027"></div></div>
+ ${ETAPAS.map((e,i)=>`<div class="pjstep" data-e="${e[0]}"><span class="num">${i+1}</span><div><label>${e[1]}</label><textarea data-k="f_${e[0]}" maxlength="3000"></textarea><div class="pjsv"></div></div></div>`).join('')}
+ ${p.base?'':'<p style="margin-top:14px"><button type="button" class="ghost pjdel">Apagar projeto</button></p>'}</div>`;
+ el.querySelector('.pjn').textContent=p.nome||'Projeto';
+ ETAPAS.forEach(e=>{const ta=el.querySelector(`[data-k=f_${e[0]}]`);ta.placeholder=(p.dica&&p.dica[e[0]])?('Já sabemos: '+p.dica[e[0]]):e[2]});
+ el.querySelectorAll('[data-k]').forEach(f=>{const ev=f.tagName==='SELECT'?'change':'blur';f.addEventListener(ev,()=>salvar(p,f))});
+ const del=el.querySelector('.pjdel');if(del)del.onclick=()=>{if(del.dataset.ok){escrever(p.id,()=>pdb.doc('projetos/'+p.id).delete(),null)}else{del.dataset.ok=1;del.textContent='Confirmar: apagar de vez';setTimeout(()=>{delete del.dataset.ok;del.textContent='Apagar projeto'},3000)}};
+ return el}
+function fill(el,p){el.querySelector('.pjn').textContent=p.nome||'Projeto';const st=p.status||'Ideia';el.querySelector('.pjs').textContent=st;
+ const n=prog(p);el.querySelector('.pjbar i').style.width=(n/ETAPAS.length*100)+'%';
+ el.querySelectorAll('[data-k]').forEach(f=>{if(document.activeElement===f)return;const v=p[f.dataset.k];f.value=v==null?(f.dataset.k==='status'?'Ideia':''):String(v)});
+ el.querySelectorAll('.pjstep').forEach(r=>r.classList.toggle('ok',!!String(p['f_'+r.dataset.e]||'').trim()))}
+function render(){const list=all();const host=$('#pj-grupos');
+ for(const id of Object.keys(built))if(!list.some(p=>p.id===id)){built[id].remove();delete built[id]}
+ host.querySelectorAll('.pjgrupo').forEach(g=>g.dataset.used='');
+ for(const t of TIPOS){const ps=list.filter(p=>(p.tipo||'Outros')===t);if(!ps.length)continue;
+  let g=host.querySelector(`.pjgrupo[data-t="${t}"]`);if(!g){g=document.createElement('div');g.className='pjgrupo';g.dataset.t=t;g.innerHTML=`<h2>${t}</h2>`;host.append(g)}
+  g.dataset.used='1';for(const p of ps){if(!built[p.id])built[p.id]=card(p);g.append(built[p.id]);fill(built[p.id],p)}}
+ host.querySelectorAll('.pjgrupo').forEach(g=>{if(!g.dataset.used)g.remove()});
+ const order=TIPOS;[...host.children].sort((a,b)=>order.indexOf(a.dataset.t)-order.indexOf(b.dataset.t)).forEach(g=>host.append(g));
+ const res=list.map(p=>`<button type="button" class="card pjcard" data-go="${esc(p.id)}"><span class="tag" style="align-self:flex-start">${esc(p.tipo||'Outros')}</span><h3>${esc(p.nome||'Projeto')}</h3><span class="note" style="margin:0">${esc(p.status||'Ideia')} · ${prog(p)} de ${ETAPAS.length} etapas</span><span class="pjbar"><i style="width:${prog(p)/ETAPAS.length*100}%"></i></span></button>`).join('');
+ $('#pj-resumo').innerHTML=res;$('#pj-ini').innerHTML=res}
+const abrir=id=>{const go=()=>{const el=document.getElementById('pj-'+id);if(el){el.open=true;el.scrollIntoView({behavior:'smooth'})}};if(location.hash!=='#projetos'){location.hash='projetos';setTimeout(go,150)}else go()};
+['#pj-resumo','#pj-ini'].forEach(q=>$(q).addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)abrir(b.dataset.go)}));
+const fila={};
+function escrever(id,fn,sv){if(!pdb)return;const prev=fila[id]||Promise.resolve();fila[id]=prev.then(async()=>{try{await fn();if(sv)sv.textContent='Salvo';pst('')}catch(e){const c=e?.code;
+ if(c==='invalid_argument'||c==='permission_denied'){pro=true;pst('Seu acesso é só de leitura. Peça acesso de edição para escrever nos projetos.')}else if(c==='quota_exceeded'){pst('O espaço dos projetos está cheio.')}else{if(sv)sv.textContent='Não salvou. Tente de novo.'}}})}
+function salvar(p,f){if(!pdb){pst('Os projetos só salvam com o painel aberto no Claude.');return}const k=f.dataset.k;const v=f.value.trim().slice(0,3000);const cur=DOCS[p.id]||{};
+ if((cur[k]||'')===v&&!(k==='status'&&!cur[k]))return;const sv=f.parentElement.querySelector('.pjsv');if(sv)sv.textContent='Salvando…';
+ const base={nome:p.nome,tipo:p.tipo||'Outros'};if(!p.base)base.custom=true;
+ escrever(p.id,()=>DOCS[p.id]?pdb.doc('projetos/'+p.id).update({[k]:v,t:Date.now()}):pdb.doc('projetos/'+p.id).set({...base,[k]:v,t:Date.now()}),sv)}
+$('#pj-novo').addEventListener('submit',e=>{e.preventDefault();if(!pdb){pst('Os projetos só salvam com o painel aberto no Claude.');return}const nome=$('#pj-nome').value.trim().slice(0,80);if(!nome)return;const tipo=$('#pj-tipo').value;
+ const id='p'+Date.now().toString(36);$('#pj-nome').value='';escrever(id,()=>pdb.doc('projetos/'+id).set({nome,tipo,custom:true,status:'Ideia',t:Date.now()}),null);setTimeout(()=>abrir(id),900)});
+render();pst('Conectando…');
+(async()=>{let d=null;try{d=await window.claude?.use?.('db')}catch{}
+ if(!d){pst('Os projetos podem ser lidos aqui, mas só salvam com o painel aberto no Claude.');return}
+ pdb=d;const tm=setTimeout(()=>pst('Não foi possível carregar os projetos agora.'),10000);
+ pdb.collection('projetos').limit(200).onSnapshot(snap=>{if(!snap.metadata.fromCache){clearTimeout(tm);pst('')}for(const k of Object.keys(DOCS))delete DOCS[k];snap.docs.forEach(x=>DOCS[x.id]=x.data()||{});render()},()=>{clearTimeout(tm);pst('Os projetos pararam de atualizar. Recarregue a página.')});
+})();
+}
+/* estratégia: campos livres salvos no db (coleção estrategia) */
+{
+const DIAG=[['diag_problemas','Quais são os problemas mais críticos?','Já sabemos: troca no financeiro sem material de passagem, preços diferentes entre painel e Hotmart, produtos sem página de vendas.'],['diag_financas','Finanças','Já sabemos: faturamento perto de R$ 1 milhão por ano, quase tudo pela Hotmart.'],['diag_valor','Proposta de valor dos produtos','O que cada produto promete e se a cliente entende o que recebe.'],['diag_jornada','Jornada da cliente','Do primeiro contato à recompra: onde ela trava ou desiste.'],['diag_marca','Força da marca','Alcance, confiança, depoimentos, presença do @portaldaroda.'],['diag_recursos','Temos os recursos para chegar ao objetivo?','Pessoas, ferramentas, dinheiro, tempo.'],['diag_equipe','Alinhamento da equipe','Todo mundo sabe o que fazer, para quem pedir ajuda e qual é o objetivo?']];
+$('#ef-diag').innerHTML=DIAG.map(d=>`<label class="eflab">${d[1]}</label><textarea data-ef="${d[0]}" placeholder="${esc(d[2])}"></textarea><div class="pjsv"></div>`).join('');
+const INI=['A','B','C','D','E'];const IC=[['nome','Iniciativa','Ex.: lançar as leituras de 2027 com landing page e tráfego'],['acoes','Ações','O que vai ser feito, passo a passo'],['quem','Quem','Responsável e quem ajuda'],['prazo','Prazo','Data de começo e de fim'],['orcamento','Orçamento','Quanto vai custar, incluindo tráfego'],['metrica','Como medir','Qual número mostra que deu certo']];
+$('#ef-ini').innerHTML=INI.map((l,i)=>`<div class="card${i<3?'':' '}"><span class="tag${i<3?'':' w'}">Iniciativa ${l}${i<3?'':' (opcional)'}</span>${IC.map(c=>`<label class="eflab">${c[1]}</label><textarea data-ef="ini_${l.toLowerCase()}_${c[0]}" ${c[0]==='prazo'?'rows="1"':''} placeholder="${esc(c[2])}"></textarea><div class="pjsv"></div>`).join('')}</div>`).join('');
+const V={};let edb=null;const est=t=>$('#ef-st').textContent=t;const q={};
+const campos=()=>document.querySelectorAll('#estrategia [data-ef]');
+campos().forEach(f=>f.addEventListener('blur',()=>{if(!edb){est('Os campos só salvam com o painel aberto no Claude.');return}const k=f.dataset.ef,v=f.value.trim().slice(0,3000);if((V[k]||'')===v)return;const sv=f.nextElementSibling;sv.textContent='Salvando…';
+ q[k]=(q[k]||Promise.resolve()).then(async()=>{try{await edb.doc('estrategia/'+k).set({v,t:Date.now()});sv.textContent='Salvo'}catch(e){const c=e?.code;if(c==='invalid_argument'||c==='permission_denied'){sv.textContent='';est('Seu acesso é só de leitura. Peça acesso de edição para escrever aqui.')}else sv.textContent='Não salvou. Tente de novo.'}})}));
+est('Conectando…');
+(async()=>{let d=null;try{d=await window.claude?.use?.('db')}catch{}
+ if(!d){est('Esta aba pode ser lida aqui, mas só salva com o painel aberto no Claude.');return}
+ edb=d;const tm=setTimeout(()=>est('Não foi possível carregar agora.'),10000);
+ edb.collection('estrategia').limit(200).onSnapshot(snap=>{if(!snap.metadata.fromCache){clearTimeout(tm);est('')}snap.docs.forEach(x=>V[x.id]=String((x.data()||{}).v||''));campos().forEach(f=>{if(document.activeElement!==f&&V[f.dataset.ef]!=null)f.value=V[f.dataset.ef]})},()=>{clearTimeout(tm);est('Parou de atualizar. Recarregue a página.')});
+})();
+}
+/* notas de alteração: uma caixa no fim de cada aba */
+{
+const NOMES=Object.fromEntries(TABS);
+document.querySelectorAll('section.view').forEach(sec=>{const id=sec.id;const box=document.createElement('div');box.className='notabox';box.innerHTML=
+ `<h3>✏️ Pedir uma alteração nesta aba</h3><p class="note" style="margin:0">Viu algo errado, faltando ou desatualizado? Escreva aqui. A Déh recebe e ajusta.</p>`+
+ `<form data-aba="${id}"><textarea maxlength="800" required aria-label="O que precisa mudar" placeholder="O que precisa mudar? Ex.: o valor da Leitura do Amor mudou para R$ 97."></textarea><input maxlength="60" aria-label="Seu nome" placeholder="Seu nome"><button>Enviar nota</button></form>`+
+ `<ul class="items" data-notas="${id}"></ul><p class="status" data-nst="${id}"></p>`;sec.append(box)});
+const ini=$('#inicio');const all=document.createElement('div');all.className='block card';all.innerHTML=`<h3>✏️ Notas de alteração da equipe</h3><p class="note" style="margin-top:0">Pedidos deixados no fim de cada aba. Marque como feito quando ajustar.</p><ul class="items" data-notas="*"></ul><p class="status" data-nst="*"></p>`;
+ini.insertBefore(all,ini.children[2]||null);
+const sts=t=>document.querySelectorAll('[data-nst]').forEach(x=>x.textContent=t);
+const render=docs=>{document.querySelectorAll('[data-notas]').forEach(ul=>{const a=ul.dataset.notas;const mine=docs.filter(d=>a==='*'?!d.v.feito:d.v.aba===a);ul.innerHTML='';
+ if(!mine.length){ul.innerHTML=`<li><span class="tx note">${a==='*'?'Nenhuma nota em aberto.':'Nenhuma nota nesta aba.'}</span></li>`;return}
+ for(const d of mine){const v=d.v;const li=document.createElement('li');if(v.feito)li.className='done';const tx=document.createElement('span');tx.className='tx';tx.textContent=String(v.texto||'');
+  const m=document.createElement('span');m.className='meta';m.textContent=[a==='*'?('Aba '+(NOMES[v.aba]||v.aba)):'',v.nome,fmt(v.t),v.feito?'feito':''].filter(Boolean).join(' · ');tx.append(m);
+  const ac=document.createElement('span');ac.className='acts';
+  const b1=document.createElement('button');b1.className='ghost';b1.textContent=v.feito?'Reabrir':'Feito';b1.onclick=()=>nw(()=>notas.doc(d.id).update({feito:!v.feito}));
+  const b2=document.createElement('button');b2.className='ghost';b2.textContent='Apagar';b2.setAttribute('aria-label','Apagar nota');b2.onclick=()=>{if(b2.dataset.ok){nw(()=>notas.doc(d.id).delete())}else{b2.dataset.ok=1;b2.textContent='Confirmar';setTimeout(()=>{delete b2.dataset.ok;b2.textContent='Apagar'},3000)}};
+  if(!ro2)ac.append(b1,b2);li.append(tx,ac);ul.append(li)}})};
+let notas=null;
+async function nw(fn){try{await fn();sts('')}catch(e){const c=e?.code;if(c==='invalid_argument'){ro2=true;sts('Seu acesso é só de leitura. Peça acesso de edição à Déh para enviar notas.')}else if(c==='quota_exceeded'){sts('As notas estão cheias. Apague as já feitas para incluir novas.')}else{sts('Não deu para enviar agora. Tente de novo.')}}}
+document.querySelectorAll('.notabox form').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();if(!notas)return;const ta=f.querySelector('textarea'),nm=f.querySelector('input');const texto=ta.value.trim().slice(0,800);if(!texto)return;
+ const nome=nm.value.trim().slice(0,60);try{localStorage.setItem('nota-nome',nome)}catch{}
+ const body={texto,aba:f.dataset.aba,t:Date.now(),feito:false};if(nome)body.nome=nome;ta.value='';nw(()=>notas.add(body))}));
+try{const n=localStorage.getItem('nota-nome');if(n)document.querySelectorAll('.notabox input').forEach(i=>i.value=n)}catch{}
+render([]);sts('Conectando…');
+(async()=>{let d=null;try{d=await window.claude?.use?.('db')}catch{}
+ if(!d){sts('As notas funcionam quando o painel é aberto no Claude.');document.querySelectorAll('.notabox textarea,.notabox input,.notabox button').forEach(x=>x.disabled=true);return}
+ notas=d.collection('notas');const tm=setTimeout(()=>sts('Não foi possível carregar as notas agora.'),10000);
+ notas.orderBy('t','desc').limit(500).onSnapshot(snap=>{if(!snap.metadata.fromCache){clearTimeout(tm);sts('')}render(snap.docs.map(x=>({id:x.id,v:x.data()||{}})))},()=>{clearTimeout(tm);sts('As notas pararam de atualizar. Recarregue a página.')});
+})();
+}
+document.querySelectorAll('form.add').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();if(!db)return;const l=f.dataset.list;const inp=$('#in-'+l);const texto=inp.value.trim().slice(0,600);if(!texto)return;
+ const body={texto,t:Date.now(),feito:false};const sel=$('#sel-'+l);if(sel)body.marca=sel.value;inp.value='';write(()=>db.collection(l).add(body),l)}));
+}
+</script>
+</body>
+</html>
